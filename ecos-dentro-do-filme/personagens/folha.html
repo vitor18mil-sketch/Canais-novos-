@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ECOS DO ALÉM — folha de personagens</title>
+<style>html, body { margin: 0; background: #000; } canvas { display: block; }</style>
+</head>
+<body>
+<canvas id="tela" width="1920" height="1080"></canvas>
+<script src="personagens.js"></script>
+<script>
+const W = 1920, H = 1080;
+const ctx = document.getElementById('tela').getContext('2d');
+const P = window.Personagens;
+
+function fundo() {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#221a33'); g.addColorStop(1, '#14101e');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+function rotulo(txt, x, y, cor = '#e8e1d6', tam = 26, peso = 700) {
+  ctx.font = `${peso} ${tam}px "Inter"`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = cor; ctx.fillText(txt, x, y);
+}
+function quadro(x, y, w, h) {
+  ctx.fillStyle = 'rgba(255,255,255,0.04)'; ctx.beginPath(); ctx.roundRect(x, y, w, h, 18); ctx.fill();
+}
+
+function desenhar() {
+  fundo();
+  rotulo('ECOS DO ALÉM — FOLHA DE PERSONAGENS (travada)', W / 2, 40, '#e8e1d6', 30, 900);
+
+  // ---- Marina: 4 poses
+  const poses = [
+    { t: 'MARINA — normal, frente', o: { modo: 'normal' } },
+    { t: 'normal, 3/4', o: { modo: 'normal', virada: 0.6, olhar: { x: 0.4, y: 0 } } },
+    { t: 'OBEDIÊNCIA, frente', o: { modo: 'obediencia' } },
+    { t: 'obediência, 3/4', o: { modo: 'obediencia', virada: -0.55 } },
+  ];
+  poses.forEach((p, i) => {
+    const cx = 250 + i * 473;
+    quadro(cx - 220, 70, 440, 560);
+    ctx.save(); ctx.beginPath(); ctx.roundRect(cx - 220, 70, 440, 560, 18); ctx.clip();
+    P.marina(ctx, cx, 270, 0.92, p.o);
+    ctx.restore();
+    rotulo(p.t, cx, 655, i >= 2 ? '#ff6b7d' : '#e8e1d6', 24);
+  });
+
+  // ---- Caio: mãos
+  const maos = [
+    { t: 'CAIO — mão aberta + pulseira', o: { pose: 'aberta', lado: 1, rot: -0.15 } },
+    { t: 'segurando (dedos dobrados)', o: { pose: 'segura', lado: -1, rot: 0.15 } },
+    { t: 'celular trincado', o: { pose: 'celular', lado: 1, rot: 0 } },
+  ];
+  maos.forEach((m, i) => {
+    const cx = 240 + i * 430;
+    quadro(cx - 200, 690, 400, 360);
+    ctx.save(); ctx.beginPath(); ctx.roundRect(cx - 200, 690, 400, 360, 18); ctx.clip();
+    P.maoCaio(ctx, cx, m.o.pose === 'celular' ? 990 : 900, m.o.pose === 'celular' ? 0.62 : 0.85, m.o);
+    ctx.restore();
+    rotulo(m.t, cx, 1062, '#e8e1d6', 20);
+  });
+
+  // ---- paleta
+  const px = 1330, py = 700;
+  rotulo('PALETA', px + 260, py + 6, '#e8e1d6', 22, 900);
+  const cores = [
+    ['#221a33', 'noite'], ['#4b2a63', 'roxo'], ['#2b3a5c', 'azul'], ['#ffc46b', 'luz quente'],
+    ['#c4233a', 'PERIGO'], ['#d51f3b', 'pulseira'], ['#c98b63', 'pele Marina'], ['#e0a882', 'pele Caio'],
+    ['#3d6640', 'jaqueta Caio'], ['#16121b', 'cabelo'],
+  ];
+  cores.forEach((c, i) => {
+    const x = px + (i % 5) * 108, y = py + 40 + Math.floor(i / 5) * 140;
+    ctx.fillStyle = c[0]; ctx.beginPath(); ctx.roundRect(x, y, 90, 90, 12); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 2; ctx.stroke();
+    rotulo(c[1], x + 45, y + 108, c[1] === 'PERIGO' ? '#ff6b7d' : '#bdb3c7', 16, 600);
+  });
+  rotulo('Vermelho só para perigo: Marina, pulseira, fio.', px + 260, 1040, '#bdb3c7', 18, 600);
+}
+window.desenhar = desenhar;
+document.fonts.load('700 26px "Inter"').then(desenhar);
+</script>
+</body>
+</html>
