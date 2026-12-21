@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vila Torta — teste de animação 01</title>
+<style>
+  html, body { margin: 0; background: #111; }
+  canvas { display: block; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<canvas id="tela" width="1080" height="1920"></canvas>
+<script>
+// Vila Torta — cena de teste: a praça ao entardecer, Bento e a nuvenzinha.
+// Tudo desenhado por código. render(t) desenha o quadro do instante t (segundos).
+const W = 1080, H = 1920, DURACAO = 10;
+const cv = document.getElementById('tela');
+const ctx = cv.getContext('2d');
+
+// ---------- utilidades ----------
+const TRACO = '#2a1631';
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const suave = k => { k = clamp(k, 0, 1); return k * k * (3 - 2 * k); };
+const entre = (t, a, b) => suave((t - a) / (b - a));
+function ruido(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+
+function forma(desenha, cor, linha = 7, traco = TRACO) {
+  ctx.beginPath(); desenha();
+  if (cor) { ctx.fillStyle = cor; ctx.fill(); }
+  if (linha) { ctx.lineWidth = linha; ctx.strokeStyle = traco; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(); }
+}
+function retR(x, y, w, h, r) { ctx.roundRect(x, y, w, h, r); }
+function elipse(x, y, rx, ry, rot = 0) { ctx.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2); }
+
+// textura de papel (gerada uma vez)
+const grao = document.createElement('canvas'); grao.width = 540; grao.height = 960;
+{ const g = grao.getContext('2d'); const img = g.createImageData(540, 960);
+  for (let i = 0; i < img.data.length; i += 4) { const v = 128 + (ruido(i * 0.37) - 0.5) * 90;
+    img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }
+  g.putImageData(img, 0, 0); }
+
+// ---------- céu e fundo ----------
+function ceu(t) {
+  const g = ctx.createLinearGradient(0, -200, 0, 1150);
+  g.addColorStop(0, '#22163f'); g.addColorStop(0.35, '#4b2a63');
+  g.addColorStop(0.62, '#b2486a'); g.addColorStop(0.82, '#f0794d'); g.addColorStop(1, '#ffc46b');
+  ctx.fillStyle = g; ctx.fillRect(-400, -400, W + 800, 1700);
+  // estrelinhas no alto
+  for (let i = 0; i < 40; i++) {
+    const x = ruido(i) * (W + 400) - 200, y = ruido(i + 99) * 420 - 150;
+    const a = 0.25 + 0.35 * Math.sin(t * 2 + i);
+    ctx.fillStyle = `rgba(255,240,220,${a})`; ctx.fillRect(x, y, 4, 4);
+  }
+  // sol baixo com brilho
+  const sx = 760, sy = 1010;
+  const gl = ctx.createRadialGradient(sx, sy, 40, sx, sy, 520);
+  gl.addColorStop(0, 'rgba(255,220,140,0.85)'); gl.addColorStop(1, 'rgba(255,150,90,0)');
+  ctx.fillStyle = gl; ctx.fillRect(sx - 600, sy - 600, 1200, 1200);
+  forma(() => elipse(sx, sy, 120, 120), '#ffe09a', 0);
+  // nuvens compridas do pôr do sol
+  ctx.fillStyle = 'rgba(255,170,130,0.55)';
+  for (const [x, y, w] of [[120, 640, 420], [620, 720, 360], [-60, 820, 300], [760, 560, 260]]) {
+    const dx = (t * 6) % 2000;
+    ctx.beginPath(); ctx.roundRect(x + dx * 0.5 - 40, y, w, 26, 13); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(x + dx * 0.5 + 40, y - 18, w * 0.6, 22, 11); ctx.fill();
+  }
+}
+
+function morros() {
+  ctx.fillStyle = '#6b3468';
+  ctx.beginPath(); ctx.moveTo(-400, 1120);
+  for (let x = -400; x <= W + 400; x += 20) ctx.lineTo(x, 1040 - 60 * Math.sin(x / 210) - 30 * Math.sin(x / 77));
+  ctx.lineTo(W + 400, 1300); ctx.lineTo(-400, 1300); ctx.fill();
+  ctx.fillStyle = '#54295a';
+  ctx.beginPath(); ctx.moveTo(-400, 1160);
+  for (let x = -400; x <= W + 400; x += 20) ctx.lineTo(x, 1110 - 40 * Math.sin(x / 150 + 2));
+  ctx.lineTo(W + 400, 1300); ctx.lineTo(-400, 1300); ctx.fill();
+}
+
+// ---------- casario ----------
+const CASAS = [
+  { x: -330, w: 230, h: 300, cor: '#e8885a' }, { x: -100, w: 200, h: 250, cor: '#5fb0a0' },
+  { x: 100, w: 210, h: 330, cor: '#f2cf6a' },  /* igreja entre 310 e 560 */
+  { x: 580, w: 190, h: 270, cor: '#8aaee0' }, { x: 770, w: 230, h: 310, cor: '#e06b62' },
+  { x: 1000, w: 210, h: 260, cor: '#c98bc0' }, { x: 1210, w: 220, h: 300, cor: '#76b86a' },
+];
+const BASE = 1290;
+
+function casa(c, t, i) {
+  const { x, w, h, cor } = c, y = BASE - h;
+  // parede
+  forma(() => ctx.rect(x, y, w, h), cor, 6);
+  // faixa de barra
+  ctx.fillStyle = 'rgba(40,10,40,0.18)'; ctx.fillRect(x + 3, BASE - 40, w - 6, 37);
+  // telhado
+  forma(() => { ctx.moveTo(x - 18, y + 4); ctx.lineTo(x + w / 2, y - 70); ctx.lineTo(x + w + 18, y + 4); ctx.closePath(); }, '#b8543c', 6);
+  ctx.strokeStyle = 'rgba(60,15,20,0.35)'; ctx.lineWidth = 3;
+  for (let k = 1; k < 4; k++) { ctx.beginPath(); ctx.moveTo(x - 18 + k * 12, y + 4 - k * 17); ctx.lineTo(x + w + 18 - k * 12, y + 4 - k * 17); ctx.stroke(); }
+  // porta
+  const px = x + w / 2 - 28;
+  forma(() => retR(px, BASE - 120, 56, 120, [28, 28, 0, 0]), '#5a3446', 5);
+  // janelas com luz que acende uma a uma
+  for (const jx of [x + 22, x + w - 72]) {
+    const acesa = ruido(i * 7 + jx) < 0.65 && t > 1 + ruido(i + jx) * 6;
+    const brilho = acesa ? 0.75 + 0.25 * Math.sin(t * 3 + jx) * 0.3 : 0;
+    forma(() => retR(jx, y + 50, 50, 64, 6), acesa ? `rgba(255,${200 + 20 * brilho},110,1)` : '#3d2a55', 5);
+    if (acesa) { const g = ctx.createRadialGradient(jx + 25, y + 82, 5, jx + 25, y + 82, 90);
+      g.addColorStop(0, 'rgba(255,200,110,0.35)'); g.addColorStop(1, 'rgba(255,200,110,0)');
+      ctx.fillStyle = g; ctx.fillRect(jx - 70, y - 10, 190, 190); }
+    ctx.strokeStyle = TRACO; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(jx + 25, y + 50); ctx.lineTo(jx + 25, y + 114); ctx.stroke();
+    // floreira
+    forma(() => retR(jx - 4, y + 116, 58, 12, 4), '#7a4a3a', 4);
+    for (let f = 0; f < 4; f++) forma(() => elipse(jx + 6 + f * 13, y + 112 + Math.sin(t * 2 + f) * 1.5, 7, 7), ['#ff6f7d', '#ffd166', '#ff9fd0', '#fff'][f], 3);
+  }
+}
+
+function igreja(t) {
+  const x = 330, w = 210, y = BASE - 380;
+  forma(() => ctx.rect(x, y, w, 380), '#f4ede0', 6);
+  forma(() => { ctx.moveTo(x - 12, y + 6); ctx.lineTo(x + w / 2, y - 80); ctx.lineTo(x + w + 12, y + 6); ctx.closePath(); }, '#efe4d2', 6);
+  forma(() => retR(x + w / 2 - 40, BASE - 170, 80, 170, [40, 40, 0, 0]), '#3d7a8a', 6);
+  forma(() => elipse(x + w / 2, y + 60, 34, 34), '#9ad0e0', 5);
+  ctx.fillStyle = '#e8b84a'; ctx.fillRect(x + 4, y + 120, w - 8, 10);
+  // torre TORTA com o sino
+  ctx.save();
+  ctx.translate(x + w + 50, BASE); ctx.rotate(0.075);
+  forma(() => ctx.rect(-55, -560, 110, 560), '#f6efe2', 6);
+  forma(() => retR(-38, -520, 76, 110, [38, 38, 0, 0]), '#2e1f45', 5);
+  forma(() => { ctx.moveTo(-70, -556); ctx.lineTo(0, -680); ctx.lineTo(70, -556); ctx.closePath(); }, '#b8543c', 6);
+  forma(() => { ctx.moveTo(0, -680); ctx.lineTo(0, -730); ctx.moveTo(-16, -712); ctx.lineTo(16, -712); }, null, 6);
+  // sino: balança quando toca (t ~ 6.3)
+  const toque = t > 6.3 ? Math.exp(-(t - 6.3) * 0.9) : 0;
+  const ang = 0.5 * toque * Math.sin((t - 6.3) * 9);
+  ctx.save(); ctx.translate(0, -505); ctx.rotate(ang);
+  forma(() => { ctx.moveTo(-26, 70); ctx.quadraticCurveTo(-26, 8, 0, 6); ctx.quadraticCurveTo(26, 8, 26, 70); ctx.lineTo(32, 80); ctx.lineTo(-32, 80); ctx.closePath(); }, '#f0a93a', 5);
+  forma(() => elipse(0, 84, 9, 9), '#c77a1e', 4);
+  ctx.restore();
+  // relógio
+  forma(() => elipse(0, -300, 36, 36), '#fff8e6', 5);
+  forma(() => { ctx.moveTo(0, -300); ctx.lineTo(0, -324); ctx.moveTo(0, -300); ctx.lineTo(16, -292); }, null, 4);
+  ctx.restore();
+  return toque;
+}
+
+// ---------- praça ----------
+function chao() {
+  const g = ctx.createLinearGradient(0, BASE, 0, H + 300);
+  g.addColorStop(0, '#d6a98a'); g.addColorStop(1, '#a8706b');
+  ctx.fillStyle = g; ctx.fillRect(-400, BASE, W + 800, 1000);
+  // calçada de ondas (pedra portuguesa)
+  ctx.strokeStyle = 'rgba(70,30,60,0.35)'; ctx.lineWidth = 16;
+  for (let k = 0; k < 9; k++) {
+    const y0 = BASE + 60 + k * 85 + k * k * 4;
+    ctx.beginPath();
+    for (let x = -400; x <= W + 400; x += 16) { const y = y0 + 22 * Math.sin(x / (90 + k * 10) + k); x === -400 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+    ctx.stroke();
+  }
+  // meio-fio
+  ctx.fillStyle = '#c28f78'; ctx.fillRect(-400, BASE, W + 800, 22);
+  ctx.strokeStyle = TRACO; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-400, BASE); ctx.lineTo(W + 400, BASE); ctx.stroke();
+}
+
+function arvore(x, t) {
+  const y = BASE + 140;
+  forma(() => { ctx.moveTo(x - 22, y); ctx.lineTo(x - 14, y - 260); ctx.lineTo(x + 14, y - 260); ctx.lineTo(x + 22, y); ctx.closePath(); }, '#6b4334', 6);
+  const bal = Math.sin(t * 1.3) * 6;
+  for (const [dx, dy, r, c] of [[-90, -300, 110, '#3f7d55'], [80, -320, 120, '#3f7d55'], [0, -400, 130, '#4f9463'], [-40, -330, 90, '#5aa36d'], [60, -260, 80, '#4f9463']])
+    forma(() => elipse(x + dx + bal * (dy / -300), y + dy, r, r * 0.85), c, 6);
+}
+
+function banco(x) {
+  const y = BASE + 230;
+  forma(() => retR(x, y, 230, 26, 8), '#8c5a3c', 6);
+  forma(() => retR(x, y - 70, 230, 22, 8), '#8c5a3c', 6);
+  for (const lx of [x + 20, x + 190]) forma(() => ctx.rect(lx, y + 24, 18, 60), '#3a2a3e', 5);
+}
+
+function poste(x, t) {
+  const yb = BASE + 300, yt = BASE - 330;
+  const lig = entre(t, 5.4, 5.9) * (0.9 + 0.1 * Math.sin(t * 23) * Math.sin(t * 7));
+  if (lig > 0) {
+    const g = ctx.createRadialGradient(x, yt + 30, 10, x, yt + 30, 520);
+    g.addColorStop(0, `rgba(255,214,140,${0.55 * lig})`); g.addColorStop(1, 'rgba(255,190,110,0)');
+    ctx.fillStyle = g; ctx.fillRect(x - 600, yt - 500, 1200, 1300);
+  }
+  forma(() => ctx.rect(x - 9, yt + 40, 18, yb - yt - 40), '#2f2442', 5);
+  forma(() => { ctx.moveTo(x - 38, yt + 40); ctx.lineTo(x - 28, yt - 10); ctx.lineTo(x + 28, yt - 10); ctx.lineTo(x + 38, yt + 40); ctx.closePath(); },
+    lig > 0.05 ? `rgb(255,${200 + 30 * lig},${120 + 60 * lig})` : '#5c4a6e', 5);
+  forma(() => { ctx.moveTo(x - 44, yt - 10); ctx.lineTo(x, yt - 44); ctx.lineTo(x + 44, yt - 10); ctx.closePath(); }, '#2f2442', 5);
+  return lig;
+}
+
+// ---------- passarinhos e partículas ----------
+function passaros(t) {
+  ctx.strokeStyle = '#2a1631'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+  for (let i = 0; i < 4; i++) {
+    const x = -150 + ((t * 95 + i * 70) % 1500), y = 560 + i * 34 + Math.sin(t * 2 + i) * 12;
+    const a = Math.sin(t * 12 + i * 2) * 12;
+    ctx.beginPath(); ctx.moveTo(x - 22, y - a); ctx.quadraticCurveTo(x - 8, y - 6, x, y); ctx.quadraticCurveTo(x + 8, y - 6, x + 22, y - a); ctx.stroke();
+  }
+}
+function poeira(t, lig) {
+  for (let i = 0; i < 45; i++) {
+    const x = (ruido(i) * 1400 - 160 + t * (10 + ruido(i + 3) * 20)) % 1300 - 100;
+    const y = 900 + ruido(i + 7) * 900 + Math.sin(t * 0.9 + i) * 30;
+    const a = (0.25 + 0.45 * ruido(i + 11)) * (0.5 + 0.5 * Math.sin(t * 1.7 + i * 3));
+    ctx.fillStyle = `rgba(255,225,170,${a * (0.5 + lig * 0.6)})`;
+    ctx.beginPath(); ctx.arc(x, y, 2.5 + ruido(i + 5) * 3, 0, 7); ctx.fill();
+  }
+}
+
+// pombos ciscando no chão da praça
+function pombos(t) {
+  for (const [x0, y, fase, dir] of [[250, 1720, 0, 1], [760, 1760, 1.7, -1], [330, 1800, 3.1, -1]]) {
+    const anda = Math.sin(t * 0.6 + fase) * 30, bica = Math.max(0, Math.sin(t * 3.2 + fase * 2)) ** 6;
+    ctx.save(); ctx.translate(x0 + anda, y); ctx.scale(dir, 1);
+    ctx.fillStyle = 'rgba(50,15,50,0.3)'; ctx.beginPath(); elipse(0, 4, 40, 8); ctx.fill();
+    forma(() => { ctx.moveTo(-34, -6); ctx.lineTo(-52, -24); ctx.lineTo(-30, -24); ctx.closePath(); }, '#6f6a8e', 4);
+    forma(() => elipse(0, -22, 36, 22), '#8d88ad', 5);
+    forma(() => elipse(-4, -26, 20, 12), '#a7a3c4', 3);
+    ctx.save(); ctx.translate(24, -36); ctx.rotate(bica * 0.9);
+    forma(() => elipse(8, -6, 14, 14), '#6f6a8e', 5);
+    ctx.fillStyle = '#1c1220'; ctx.beginPath(); ctx.arc(12, -9, 3, 0, 7); ctx.fill();
+    forma(() => { ctx.moveTo(20, -6); ctx.lineTo(30, -2); ctx.lineTo(20, 0); }, '#e0a050', 3);
+    ctx.restore();
+    for (const lx of [-6, 8]) forma(() => { ctx.moveTo(lx, -2); ctx.lineTo(lx, 4); }, null, 4, '#d0705a');
+    ctx.restore();
+  }
+}
+
+// ---------- Bento ----------
+// origem: entre os pés. Altura ~ 560.
+const PELE = '#8a5638', PELE_S = '#6e3f27';
+function bento(t, olhar, gotaNariz) {
+  const resp = Math.sin(t * 2.1);
+  const sobe = resp * 3;
+  // sombra no chão
+  ctx.fillStyle = 'rgba(50,15,50,0.35)'; ctx.beginPath(); elipse(0, 4, 150, 26); ctx.fill();
+  // pernas
+  for (const s of [-1, 1]) {
+    forma(() => retR(s * 42 - 32, -235, 64, 225, 22), '#33406e', 7);
+    forma(() => { elipse(s * 50, -16, 54, 26); }, '#f1ead6', 7);
+    ctx.fillStyle = '#d0443a'; ctx.fillRect(s * 50 - 40, -20, 80, 7);
+  }
+  ctx.save(); ctx.translate(0, sobe * 0.6);
+  // mochila atrás
+  forma(() => retR(-128, -430, 256, 200, 40), '#3a8a55', 7);
+  // braços (balançam com a respiração)
+  for (const s of [-1, 1]) {
+    ctx.save(); ctx.translate(s * 108, -390); ctx.rotate(s * (0.12 + resp * 0.015));
+    forma(() => retR(-26, -10, 52, 70, 22), '#e3a62a', 7);          // manga
+    forma(() => retR(-19, 50, 38, 130, 18), PELE, 7);              // braço
+    forma(() => elipse(0, 190, 26, 28), PELE, 7);                   // mão
+    ctx.restore();
+  }
+  // tronco (camiseta mostarda)
+  forma(() => { ctx.moveTo(-108, -400); ctx.quadraticCurveTo(-118, -300, -98, -215); ctx.lineTo(98, -215); ctx.quadraticCurveTo(118, -300, 108, -400); ctx.quadraticCurveTo(0, -430, -108, -400); }, '#e3a62a', 7);
+  ctx.fillStyle = 'rgba(150,80,10,0.22)'; ctx.beginPath(); ctx.moveTo(30, -405); ctx.quadraticCurveTo(110, -330, 98, -220); ctx.lineTo(50, -220); ctx.fill();
+  // alças da mochila
+  for (const s of [-1, 1]) forma(() => retR(s * 66 - 13, -410, 26, 170, 10), '#2f7547', 6);
+  // pescoço
+  forma(() => retR(-28, -450, 56, 50, 14), PELE_S, 6);
+  ctx.restore();
+
+  // cabeça
+  ctx.save(); ctx.translate(0, -560 + sobe); ctx.rotate(Math.sin(t * 0.8) * 0.025 + olhar * -0.04);
+  // orelhas
+  for (const s of [-1, 1]) forma(() => elipse(s * 112, 8, 22, 30), PELE, 6);
+  // rosto
+  forma(() => elipse(0, 0, 112, 120), PELE, 7);
+  // bochechas
+  ctx.fillStyle = 'rgba(220,90,80,0.28)';
+  for (const s of [-1, 1]) { ctx.beginPath(); elipse(s * 62, 46, 24, 14); ctx.fill(); }
+  // boné virado pra trás (vermelho)
+  forma(() => { ctx.moveTo(-118, -20); ctx.quadraticCurveTo(-120, -138, 0, -140); ctx.quadraticCurveTo(120, -138, 118, -20); ctx.quadraticCurveTo(0, -60, -118, -20); }, '#cf4136', 7);
+  forma(() => retR(-34, -52, 68, 26, 12), '#1c1220', 5);   // abertura da regulagem: cabelo aparece
+  ctx.fillStyle = '#1c1220';
+  for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.arc(-24 + k * 16, -30, 9, 0, 7); ctx.fill(); }
+  forma(() => { ctx.moveTo(-22, -134); ctx.lineTo(0, -150); ctx.lineTo(22, -134); }, null, 6);
+  // olhos (piscam; olham pra cima no fim)
+  const piscaBase = [1.2, 3.7, 6.1, 9.3].some(p => Math.abs(t - p) < 0.09);
+  const susto = gotaNariz;
+  const abert = piscaBase ? 0.1 : (susto > 0 ? lerp(1, 0.15, susto) : 1);
+  const py = lerp(6, -14, olhar), px = Math.sin(t * 0.5) * 4 * (1 - olhar);
+  for (const s of [-1, 1]) {
+    forma(() => elipse(s * 42, 6, 27, 33 * abert), '#fffaf0', 6);
+    if (abert > 0.3) { forma(() => elipse(s * 42 + px, 8 + py * abert, 13, 16 * abert), '#1c1220', 0);
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s * 42 + px + 5, py * abert + 2, 4.5, 0, 7); ctx.fill(); }
+    // sobrancelhas
+    const sb = lerp(0, -12, olhar) + susto * -6;
+    forma(() => { ctx.moveTo(s * 20, -40 + sb - (s < 0 ? 0 : 0)); ctx.quadraticCurveTo(s * 44, -52 + sb, s * 66, -42 + sb + olhar * 6 * s * 0); }, null, 9);
+  }
+  // nariz
+  forma(() => { ctx.moveTo(-6, 34); ctx.quadraticCurveTo(0, 50, 10, 44); }, null, 6);
+  // boca: sorriso de canto -> "o" de surpresa
+  if (olhar > 0.5) forma(() => elipse(6, 82, 14 * olhar, 17 * olhar), '#5a1e2a', 6);
+  else forma(() => { ctx.moveTo(-30, 76); ctx.quadraticCurveTo(4, 96, 38, 70); }, null, 7);
+  ctx.restore();
+  return -560 + sobe;
+}
+
+// nuvenzinha que segue o Bento
+function nuvem(t, cx, cy) {
+  const b = Math.sin(t * 1.6) * 8;
+  ctx.save(); ctx.translate(cx + Math.sin(t * 0.7) * 10, cy + b);
+  ctx.fillStyle = 'rgba(40,20,70,0.18)'; ctx.beginPath(); elipse(0, 70, 120, 18); ctx.fill();
+  for (const [x, y, r] of [[-75, 12, 52], [-25, -22, 64], [40, -14, 58], [85, 16, 44], [5, 22, 56]])
+    forma(() => elipse(x, y, r, r * 0.92), '#ece9f6', 7);
+  ctx.fillStyle = '#ece9f6'; ctx.fillRect(-100, 6, 190, 40);
+  ctx.fillStyle = 'rgba(120,110,170,0.35)'; ctx.beginPath(); elipse(10, 40, 90, 16); ctx.fill();
+  ctx.strokeStyle = TRACO; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-110, 52); ctx.quadraticCurveTo(0, 66, 120, 50); ctx.stroke();
+  ctx.restore();
+  return b;
+}
+function gota(x, y, k = 1) {
+  forma(() => { ctx.moveTo(x, y - 22 * k); ctx.quadraticCurveTo(x + 13 * k, y, x, y + 8 * k); ctx.quadraticCurveTo(x - 13 * k, y, x, y - 22 * k); }, '#8ec8f2', 4);
+}
+
+// ---------- legenda karaokê ----------
+const FALAS = [
+  { p: 'Na', t: 1.5 }, { p: 'Vila', t: 1.8 }, { p: 'Torta,', t: 2.1, cor: '#ffb43c' },
+  { p: 'toda', t: 3.1 }, { p: 'regra', t: 3.4, cor: '#ffb43c' }, { p: 'tem', t: 3.8 }, { p: 'uma', t: 4.0 }, { p: 'virada.', t: 4.3, cor: '#ffb43c' },
+];
+function legenda(t) {
+  const fim = 6.0;
+  if (t < FALAS[0].t || t > fim + 0.3) return;
+  const vis = FALAS.filter(f => t >= f.t);
+  const atual = vis[vis.length - 1];
+  const sai = 1 - entre(t, fim, fim + 0.3);
+  ctx.save(); ctx.globalAlpha = sai;
+  ctx.font = '900 92px "Inter"'; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+  // um bloco de palavra por vez, como karaokê: a palavra atual pula
+  const k = clamp((t - atual.t) / 0.12, 0, 1);
+  const esc = 1 + 0.25 * (1 - k) * (1 - k);
+  ctx.translate(W / 2, 1560); ctx.scale(esc, esc);
+  ctx.lineWidth = 16; ctx.strokeStyle = '#140a18'; ctx.lineJoin = 'round';
+  ctx.strokeText(atual.p, 0, 0);
+  ctx.fillStyle = atual.cor || '#ffffff'; ctx.fillText(atual.p, 0, 0);
+  ctx.restore();
+}
+
+// ---------- quadro ----------
+function render(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+
+  // câmera: abre ampla e empurra devagar até o Bento; tremidinha quando o sino toca
+  const push = suave(t / 8.5);
+  const zoom = lerp(1.0, 1.5, push);
+  const foco = { x: lerp(540, 560, push), y: lerp(1230, 1150, push) };
+  const tremor = t > 6.3 ? Math.exp(-(t - 6.3) * 3) * 6 : 0;
+  const cam = (prof) => { // paralaxe: prof 0 = longe, 1 = perto
+    const z = lerp(1, zoom, 0.55 + 0.45 * prof);
+    ctx.setTransform(z, 0, 0, z, W / 2 - foco.x * z + Math.sin(t * 40) * tremor, H * 0.52 - foco.y * z + Math.cos(t * 37) * tremor);
+  };
+
+  cam(0); ceu(t); passaros(t);
+  cam(0.15); morros();
+  cam(0.5);
+  CASAS.forEach((c, i) => casa(c, t, i));
+  const sino = igreja(t);
+  chao();
+  cam(0.7);
+  arvore(90, t); banco(30);
+  const lig = poste(930, t);
+  pombos(t);
+  cam(1);
+  // Bento
+  const olhar = entre(t, 6.8, 7.4);
+  const tGota = 8.3;
+  const susto = t > tGota ? Math.exp(-(t - tGota) * 2.5) : 0;
+  ctx.save(); ctx.translate(560, 1600); ctx.scale(0.85, 0.85);
+  const topoCab = bento(t, olhar, susto);
+  // nuvem e gotas (coordenadas do Bento)
+  const ny = topoCab - 300;
+  nuvem(t, 0, ny);
+  for (let i = 0; i < 6; i++) {
+    const per = 0.9, fase = (t + i * per / 6) % per / per;
+    const x = -70 + ruido(i + Math.floor((t + i * per / 6) / per) * 13) * 150;
+    const y = ny + 70 + fase * 140;
+    if (fase < 0.92) gota(x, y, 0.8);
+    else { ctx.strokeStyle = '#8ec8f2'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, ny + 205, 14, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); }
+  }
+  // a gota especial que cai no nariz
+  if (t > 7.6 && t < tGota) gota(8, lerp(ny + 60, topoCab + 40, entre(t, 7.6, tGota) ** 1.6), 1.3);
+  if (t >= tGota && t < tGota + 0.5) { const k = (t - tGota) / 0.5;
+    ctx.strokeStyle = `rgba(142,200,242,${1 - k})`; ctx.lineWidth = 6;
+    for (let a = 0; a < 6; a++) { const an = -Math.PI * (0.15 + a * 0.14); ctx.beginPath();
+      ctx.moveTo(8 + Math.cos(an) * 20 * (1 + k * 2), topoCab + 40 + Math.sin(an) * 20 * (1 + k * 2));
+      ctx.lineTo(8 + Math.cos(an) * 34 * (1 + k * 2), topoCab + 40 + Math.sin(an) * 34 * (1 + k * 2)); ctx.stroke(); } }
+  ctx.restore();
+
+  poeira(t, lig);
+
+  // ---------- acabamento de tela ----------
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  // gradação: luz quente de lado, sombra fria em cima e embaixo
+  let g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, 'rgba(30,10,60,0.35)'); g.addColorStop(0.45, 'rgba(30,10,60,0)');
+  g.addColorStop(0.8, 'rgba(30,10,60,0)'); g.addColorStop(1, 'rgba(20,5,40,0.5)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  g = ctx.createRadialGradient(W / 2, H * 0.55, H * 0.25, W / 2, H * 0.55, H * 0.75);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(15,5,25,0.55)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // grão de papel
+  ctx.globalAlpha = 0.06; ctx.globalCompositeOperation = 'overlay';
+  ctx.drawImage(grao, (Math.floor(t * 12) % 3) * -20, 0, W + 60, H);
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+
+  legenda(t);
+
+  // entrada e saída em preto
+  const preto = Math.max(1 - entre(t, 0, 0.8), entre(t, DURACAO - 0.5, DURACAO));
+  if (preto > 0) { ctx.fillStyle = `rgba(0,0,0,${preto})`; ctx.fillRect(0, 0, W, H); }
+}
+
+window.render = render;
+window.DURACAO = DURACAO;
+// pré-visualização ao abrir no navegador (sem ?quadro=)
+if (!location.search.includes('gravar')) {
+  const ini = performance.now();
+  document.fonts.ready.then(() => { (function loop() { render(((performance.now() - ini) / 1000) % DURACAO); requestAnimationFrame(loop); })(); });
+}
+</script>
+</body>
+</html>
