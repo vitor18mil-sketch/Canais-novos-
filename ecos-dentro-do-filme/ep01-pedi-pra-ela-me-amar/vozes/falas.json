@@ -1,0 +1,37 @@
+[
+  {"id": "01", "ato": 1, "quem": "caio", "tipo": "pensa", "texto": "[whispers] Dois anos. Dois anos eu ensaiando uma frase."},
+  {"id": "02", "ato": 1, "quem": "senhora", "texto": "Pulseira de promessa, meu filho. Amarra no pulso, faz o pedido em voz alta. Mas pede direito."},
+  {"id": "03", "ato": 1, "quem": "caio", "texto": "[nervous laugh] E se eu pedir errado?"},
+  {"id": "04", "ato": 1, "quem": "senhora", "texto": "Aí... ela obedece errado."},
+  {"id": "05", "ato": 1, "quem": "caio", "tipo": "pensa", "texto": "[whispers] Eu queria que a Marina me amasse. Só isso. Que ela me amasse de verdade."},
+  {"id": "06", "ato": 1, "quem": "marina", "texto": "[softly] Caio?"},
+
+  {"id": "07", "ato": 2, "quem": "marina", "texto": "Você tava me olhando na feira."},
+  {"id": "08", "ato": 2, "quem": "caio", "texto": "[nervous laugh] Eu... tava comprando uma coisa."},
+  {"id": "09", "ato": 2, "quem": "marina", "texto": "Eu sei. [pause] Eu senti."},
+  {"id": "10", "ato": 2, "quem": "rafa", "tipo": "celular", "texto": "E aí, criou coragem ou vai esperar mais dois anos?"},
+  {"id": "11", "ato": 2, "quem": "marina", "texto": "Ele fala demais de você. Eu não gosto."},
+  {"id": "12", "ato": 2, "quem": "caio", "texto": "Marina, ele é meu amigo."},
+  {"id": "13", "ato": 2, "quem": "marina", "texto": "Eu sei. Mas agora você tem eu."},
+  {"id": "14", "ato": 2, "quem": "marina", "texto": "Ele vai querer o de sempre. Sem gelo. Ele odeia gelo."},
+  {"id": "15", "ato": 2, "quem": "caio", "tipo": "pensa", "texto": "[whispers] Eu nunca contei isso pra ela."},
+
+  {"id": "16", "ato": 3, "quem": "caio", "tipo": "pensa", "texto": "[whispers] Eu só queria que ela gostasse de mim. Gostar. Não isso."},
+  {"id": "17", "ato": 3, "quem": "marina", "texto": "Você corre bonito. Mas eu sempre sei onde você tá. [pause] Você pediu."},
+  {"id": "18", "ato": 3, "quem": "caio", "texto": "Eu não pedi isso!"},
+  {"id": "19", "ato": 3, "quem": "marina", "texto": "[softly] Pediu sim. Eu ouvi. Eu sempre ouço você agora."},
+  {"id": "20", "ato": 3, "quem": "caio", "texto": "Rafa, escuta. A Marina tá me seguindo. Ela sabe coisas que eu nunca falei. Eu fiz uma coisa na feira, uma pulseira..."},
+  {"id": "21", "ato": 3, "quem": "rafa", "tipo": "celular", "texto": "[laughs] Caio, você tá falando da Marina que nem te notava? Cara, parabéns, funcionou..."},
+
+  {"id": "22", "ato": 4, "quem": "marina", "texto": "Você esqueceu de me convidar pra subir."},
+  {"id": "23", "ato": 4, "quem": "caio", "texto": "Marina... volta pra sua casa. Por favor."},
+  {"id": "24", "ato": 4, "quem": "marina", "texto": "Eu tentei. Eu fiquei na porta da minha casa por uma hora. Meus pés me trouxeram pra cá. Você não entende? Eu não consigo ficar longe."},
+  {"id": "25", "ato": 4, "quem": "caio", "texto": "Então eu desfaço. Eu não quero mais. Tá ouvindo? Eu não quero mais!"},
+  {"id": "26", "ato": 4, "quem": "marina", "texto": "Você não acredita nisso. [pause] Eu sinto quando você mente. Você ainda quer."},
+  {"id": "27", "ato": 4, "quem": "caio", "tipo": "pensa", "texto": "[whispers] Ela tinha razão. Uma parte de mim ainda queria."},
+
+  {"id": "28", "ato": 5, "quem": "marina", "texto": "Sua mãe liga todo domingo. Você vai atender e dizer que tá bem. Ou vai abrir a porta e me deixar entrar de verdade."},
+  {"id": "29", "ato": 5, "quem": "caio", "texto": "Se eu abrir... você vai embora depois?"},
+  {"id": "30", "ato": 5, "quem": "marina", "texto": "Eu nunca vou embora. Você pediu pra sempre. [pause] Você só não falou a palavra."},
+  {"id": "31", "ato": 5, "quem": "marina", "texto": "[whispers] Escolhe, Caio. A porta... ou a sua mãe ouvindo você mentir."}
+]
