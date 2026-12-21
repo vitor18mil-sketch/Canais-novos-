@@ -15,7 +15,19 @@
 // render(t) desenha o instante t (segundos). 16:9, POV do Caio.
 const W = 1920, H = 1080, DURACAO = 15.5;
 const cv = document.getElementById('tela');
-const ctx = cv.getContext('2d');
+let ctx = cv.getContext('2d');
+
+// camada desfocada: desenha num canvas à parte e desfoca uma vez só (rápido)
+const camadaCv = document.createElement('canvas'); camadaCv.width = W; camadaCv.height = H;
+const camadaCtx = camadaCv.getContext('2d');
+function camada(blur, desenha) {
+  if (blur < 0.3) { desenha(); return; }
+  const principal = ctx, m = principal.getTransform();
+  camadaCtx.setTransform(1, 0, 0, 1, 0, 0); camadaCtx.clearRect(0, 0, W, H); camadaCtx.setTransform(m);
+  ctx = camadaCtx; desenha(); ctx = principal;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = `blur(${blur.toFixed(2)}px)`;
+  ctx.drawImage(camadaCv, 0, 0); ctx.restore();
+}
 
 // ---------- utilidades ----------
 const TRACO = '#1b1220';
@@ -255,7 +267,7 @@ function planoA(t) {
   ctx.translate(alvoX, alvoY); ctx.scale(zoom, zoom); ctx.translate(-alvoX, -alvoY);
   // foco: fundo desfocado até ela virar
   const desfoque = 5 * (1 - entre(t, T.paraDeRir, T.vira + 0.3));
-  ctx.filter = `blur(${desfoque.toFixed(2)}px)`;
+  camada(desfoque, () => {
   ceu(silencio);
   varal(t, silencio);
   barraca(-60, 300, 460, '#e9dcc0', '#a8363c', ['#c9a44a', '#6c8f4e', '#c15b3e', '#e2c27d']);
@@ -278,12 +290,10 @@ function planoA(t) {
   forma(() => retR(915, 682, 670, 120, 4), '#e9dcc0', 5);
   for (let i = 0; i < 7; i++) forma(() => ctx.rect(915 + i * 96, 682, 48, 120), '#a8363c', 0);
   forma(() => retR(915, 682, 670, 120, 4), null, 5);
-  ctx.filter = 'none';
+  });
   ctx.restore();
   // mãos em primeiro plano (desfocam quando o foco vai pra ela)
-  ctx.filter = `blur(${(6 * entre(t, T.paraDeRir, T.vira + 0.3)).toFixed(2)}px)`;
-  maos(t);
-  ctx.filter = 'none';
+  camada(6 * entre(t, T.paraDeRir, T.vira + 0.3), () => maos(t));
   acabamento(t, silencio);
 }
 
@@ -293,11 +303,10 @@ function planoB(t) {
   const zoom = 1 + k * 0.025;
   ctx.save();
   ctx.translate(W / 2, H / 2); ctx.scale(zoom, zoom); ctx.translate(-W / 2, -H / 2);
-  ctx.filter = 'blur(10px)';
-  ceu(0.4); varal(t, 0.4);
-  ctx.fillStyle = '#2a1e33';
-  for (let i = 0; i < 6; i++) pessoaSilhueta(150 + i * 330, 900, 1.3, '#2a1e33', 0, i);
-  ctx.filter = 'none';
+  camada(10, () => {
+    ceu(0.4); varal(t, 0.4);
+    for (let i = 0; i < 6; i++) pessoaSilhueta(150 + i * 330, 900, 1.3, '#2a1e33', 0, i);
+  });
   marina(W / 2, 360, 1.85, 'olhando', t);
   ctx.restore();
   acabamento(t, 0.35);
