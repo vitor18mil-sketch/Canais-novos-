@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ECOS DO ALÉM — elenco</title>
+<style>html, body { margin: 0; background: #000; } canvas { display: block; }</style>
+</head>
+<body>
+<canvas id="tela" width="1920" height="1080"></canvas>
+<script src="personagens.js"></script>
+<script>
+const W = 1920, H = 1080;
+const ctx = document.getElementById('tela').getContext('2d');
+const P = window.Personagens;
+
+function fundo() {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#221a33'); g.addColorStop(1, '#14101e');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+function rotulo(txt, x, y, cor = '#e8e1d6', tam = 26, peso = 700) {
+  ctx.font = `${peso} ${tam}px "Inter"`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = cor; ctx.fillText(txt, x, y);
+}
+function quadro(x, y, w, h) {
+  ctx.fillStyle = 'rgba(255,255,255,0.04)'; ctx.beginPath(); ctx.roundRect(x, y, w, h, 18); ctx.fill();
+}
+
+function desenhar() {
+  fundo();
+  rotulo('ECOS DO ALÉM — ELENCO E MÃOS DO CAIO (travado)', W / 2, 34, '#e8e1d6', 28, 900);
+  // secundários: rosto simples, nunca competem com a Marina
+  const sec = [
+    { t: 'RAFA (amigo)', f: (x, y) => P.rafa(ctx, x, y, 0.78) },
+    { t: 'SENHORA DA FEIRA', f: (x, y) => P.senhora(ctx, x, y, 0.78) },
+    { t: 'amiga 1 — rindo', f: (x, y) => P.amiga(ctx, x, y, 0.78, { tipo: 1, humor: 'rindo' }) },
+    { t: 'amiga 1 — séria', f: (x, y) => P.amiga(ctx, x, y, 0.78, { tipo: 1, humor: 'seria' }) },
+    { t: 'amiga 2 — rindo', f: (x, y) => P.amiga(ctx, x, y, 0.78, { tipo: 2, humor: 'rindo' }) },
+    { t: 'amiga 2 — séria', f: (x, y) => P.amiga(ctx, x, y, 0.78, { tipo: 2, humor: 'seria' }) },
+  ];
+  sec.forEach((p, i) => {
+    const cx = 170 + i * 316, y0 = 62;
+    quadro(cx - 148, y0, 296, 400);
+    ctx.save(); ctx.beginPath(); ctx.roundRect(cx - 148, y0, 296, 400, 18); ctx.clip();
+    p.f(cx, y0 + 175);
+    ctx.restore();
+    rotulo(p.t, cx, y0 + 424, '#e8e1d6', 20);
+  });
+  rotulo('As amigas param de sorrir junto com a Marina.', 1580, 950, '#bdb3c7', 18, 600);
+  // mãos do Caio
+  const maos = [
+    { t: 'CAIO — mão aberta', o: { pose: 'aberta', lado: 1, rot: -0.12 }, y: 820, s: 0.9 },
+    { t: 'segurando (dedos dobrados)', o: { pose: 'segura', lado: -1, rot: 0.12 }, y: 820, s: 0.9 },
+    { t: 'celular trincado (dedos atrás)', o: { pose: 'celular', lado: 1, rot: 0 }, y: 930, s: 0.62 },
+  ];
+  maos.forEach((m, i) => {
+    const cx = 225 + i * 410;
+    quadro(cx - 195, 530, 390, 490);
+    ctx.save(); ctx.beginPath(); ctx.roundRect(cx - 195, 530, 390, 490, 18); ctx.clip();
+    P.maoCaio(ctx, cx, m.y, m.s, m.o);
+    ctx.restore();
+    rotulo(m.t, cx, 1045, '#e8e1d6', 20);
+  });
+  // paleta
+  const px = 1290, py = 540;
+  rotulo('PALETA', px + 290, py + 4, '#e8e1d6', 22, 900);
+  const cores = [
+    ['#221a33', 'noite'], ['#4b2a63', 'roxo'], ['#2b3a5c', 'azul'], ['#ffc46b', 'luz quente'], ['#c4233a', 'PERIGO'],
+    ['#d51f3b', 'pulseira'], ['#c98b63', 'pele Marina'], ['#e0a882', 'pele Caio'], ['#3d6640', 'jaqueta Caio'], ['#2e3a5a', 'jeans Marina'],
+  ];
+  cores.forEach((c, i) => {
+    const x = px + (i % 5) * 118, y = py + 40 + Math.floor(i / 5) * 150;
+    ctx.fillStyle = c[0]; ctx.beginPath(); ctx.roundRect(x, y, 96, 96, 12); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 2; ctx.stroke();
+    rotulo(c[1], x + 48, y + 116, c[1] === 'PERIGO' ? '#ff6b7d' : '#bdb3c7', 16, 600);
+  });
+  rotulo('Vermelho só para perigo: Marina, pulseira, fio.', px + 290, 900, '#bdb3c7', 18, 600);
+}
+window.desenhar = desenhar;
+document.fonts.load('700 26px "Inter"').then(desenhar);
+</script>
+</body>
+</html>

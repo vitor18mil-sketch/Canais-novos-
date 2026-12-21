@@ -1,132 +1,113 @@
 // ECOS DO ALÉM — série POV — personagens travados (desenho por código, Canvas 2D).
-// Uso: incluir este arquivo e chamar Personagens.marina(ctx, x, y, escala, opcoes) / Personagens.maoCaio(...).
+// Uso: incluir este arquivo e chamar Personagens.<nome>(ctx, x, y, escala, opcoes).
 // Regra da bíblia: mesmo rosto, roupa e cor em toda cena e episódio. Mudar aqui muda em tudo.
 (function () {
   const TRACO = '#1b1220';
   const COR = {
-    pele: '#c98b63', peleSombra: '#a86e4e', bochecha: 'rgba(214,112,104,0.30)',
-    cabelo: '#16121b', cabeloBrilho: '#3a3242', blusa: '#c4233a', blusaSombra: '#9c1a2d',
-    labio: '#a83a48', labioEsc: '#6e1a28', dente: '#f4eee4', olhoBranco: '#f7f2ea',
-    iris: '#4a2a1a', pupila: '#0e0a0c', olheira: 'rgba(110,60,90,0.45)',
+    pele: '#c98b63', peleSombra: '#a86e4e', bochecha: 'rgba(222,120,110,0.16)',
+    cabelo: '#16121b', cabeloBrilho: '#3d3547', blusa: '#c4233a', blusaSombra: '#9c1a2d', blusaGola: '#a81d31',
+    labio: '#b2404d', labioEsc: '#4a1020', dente: '#f6f0e6', olhoBranco: '#f8f3eb',
+    iris: '#4a2a1a', pupila: '#0e0a0c', olheira: 'rgba(110,60,90,0.42)',
+    jeans: '#2e3a5a', jeansSombra: '#232c45', tenis: '#ece6dc',
     // Caio
-    peleCaio: '#e0a882', peleCaioSombra: '#c48a66', unha: '#f1cdb4', jaqueta: '#3d6640',
+    peleCaio: '#e0a882', peleCaioSombra: '#c48a66', unha: '#f3d2bb', jaqueta: '#3d6640',
     jaquetaEsc: '#2c4c30', pulseira: '#d51f3b', celular: '#1d1b24', tela: '#2b3444',
   };
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-  const lerp = (a, b, k) => a + (b - a) * k;
 
   function forma(ctx, desenha, cor, linha = 5, traco = TRACO) {
     ctx.beginPath(); desenha();
     if (cor) { ctx.fillStyle = cor; ctx.fill(); }
     if (linha) { ctx.lineWidth = linha; ctx.strokeStyle = traco; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(); }
   }
+  const circ = (ctx, x, y, r) => ctx.ellipse(x, y, r, r, 0, 0, Math.PI * 2);
 
-  // ---------------------------------------------------------------- MARINA
+  // =========================================================== MARINA
   // opcoes:
   //   modo: 'normal' | 'obediencia'
-  //   virada: -1..1 (0 = frente; 0.6 = 3/4 olhando para a direita da tela)
-  //   piscada: 0..1 (só no modo normal; obediência nunca pisca)
-  //   olhar: {x, y} -1..1 direção das pupilas
+  //   virada: -1..1 (0 = frente; ±0.6 = 3/4)
+  //   piscada: 0..1 (só no normal; obediência nunca pisca)
+  //   fala: 0..1 (boca abrindo para o diálogo)
+  //   olhar: {x, y} -1..1
   //   inclinacao: radianos extras (obediência já inclina um pouco)
-  //   luzDeBaixo: 0..1 (luz de baixo no rosto, para o modo obediência)
-  //   corpo: true/false (desenha ombros e blusa)
+  //   luzDeBaixo: 0..1 (padrão: 0.8 na obediência)
+  //   corpo: true/false (busto: pescoço, ombros e blusa)
   function marina(ctx, x, y, s, o = {}) {
-    const modo = o.modo || 'normal';
-    const ob = modo === 'obediencia';
+    const ob = o.modo === 'obediencia';
     const v = clamp(o.virada || 0, -1, 1);
     const pis = ob ? 0 : clamp(o.piscada || 0, 0, 1);
+    const fala = clamp(o.fala || 0, 0, 1);
     const olhar = o.olhar || { x: 0, y: 0 };
     const incl = (o.inclinacao || 0) + (ob ? 0.10 : 0);
     const luz = o.luzDeBaixo !== undefined ? o.luzDeBaixo : (ob ? 0.8 : 0);
-    const f = (cb) => forma(ctx, cb.d, cb.c, cb.l, cb.t);
-    const fx = 44 * v;                 // deslocamento dos traços do rosto quando ela vira
+    const fx = 44 * v;
 
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-
-    // ----- corpo
-    if (o.corpo !== false) {
-      forma(ctx, () => { ctx.moveTo(-160, 380); ctx.quadraticCurveTo(-162, 205, -66, 188); ctx.lineTo(66, 188);
-        ctx.quadraticCurveTo(162, 205, 160, 380); ctx.closePath(); }, COR.blusa, 6);
-      // dobra/sombra da blusa
-      forma(ctx, () => { ctx.moveTo(-120, 380); ctx.quadraticCurveTo(-110, 300, -86, 240); }, null, 4, COR.blusaSombra);
-      forma(ctx, () => { ctx.moveTo(120, 380); ctx.quadraticCurveTo(110, 300, 86, 240); }, null, 4, COR.blusaSombra);
-      // gola
-      forma(ctx, () => { ctx.moveTo(-40, 188); ctx.quadraticCurveTo(0, 232, 40, 188); }, null, 6);
-      // pescoço
-      forma(ctx, () => { ctx.moveTo(-30, 112); ctx.lineTo(-32, 196); ctx.quadraticCurveTo(0, 212, 32, 196); ctx.lineTo(30, 112); ctx.closePath(); }, COR.pele, 5);
-      forma(ctx, () => { ctx.moveTo(-28, 130); ctx.quadraticCurveTo(0, 150, 28, 130); ctx.lineTo(28, 118); ctx.lineTo(-28, 118); ctx.closePath(); }, COR.peleSombra, 0);
-    }
+    if (o.corpo !== false) busto(ctx);
 
     ctx.translate(0, 112); ctx.rotate(incl + v * 0.04); ctx.translate(0, -112);
 
-    // ----- coque (atrás)
-    forma(ctx, () => ctx.ellipse(-12 * v, -124, 48, 40, 0, 0, Math.PI * 2), COR.cabelo, 5);
-    forma(ctx, () => { ctx.moveTo(-24 - 12 * v, -142); ctx.quadraticCurveTo(-12 * v, -156, 22 - 12 * v, -138); }, null, 4, COR.cabeloBrilho);
+    // coque (atrás)
+    forma(ctx, () => ctx.ellipse(-12 * v, -124, 46, 38, 0, 0, Math.PI * 2), COR.cabelo, 5);
+    forma(ctx, () => { ctx.moveTo(-22 - 12 * v, -142); ctx.quadraticCurveTo(-12 * v, -154, 20 - 12 * v, -138); }, null, 4, COR.cabeloBrilho);
 
-    // ----- orelha do lado de cá (aparece quando vira)
+    // orelha do lado de cá quando vira
     const ladoOrelha = v >= 0 ? -1 : 1;
-    if (Math.abs(v) > 0.15) {
-      forma(ctx, () => ctx.ellipse(ladoOrelha * (92 - 10 * Math.abs(v)), 14, 16, 24, 0, 0, Math.PI * 2), COR.pele, 5);
-    }
+    if (Math.abs(v) > 0.15) forma(ctx, () => ctx.ellipse(ladoOrelha * (90 - 10 * Math.abs(v)), 16, 14, 22, 0, 0, Math.PI * 2), COR.pele, 5);
 
-    // ----- rosto: oval suave, queixo mais fino
+    // rosto: oval suave, queixo fino
     const rostoPath = () => {
       ctx.moveTo(0, -112);
-      ctx.bezierCurveTo(62 + 8 * v, -112, 96 + 6 * v, -64, 94 + 4 * v, 4);
-      ctx.bezierCurveTo(92 + 2 * v, 70, 54 + 14 * v, 118, 0 + 16 * v, 124);
-      ctx.bezierCurveTo(-54 + 14 * v, 118, -92 + 2 * v, 70, -94 + 4 * v, 4);
-      ctx.bezierCurveTo(-96 + 6 * v, -64, -62 + 8 * v, -112, 0, -112);
+      ctx.bezierCurveTo(62 + 8 * v, -112, 94 + 6 * v, -64, 92 + 4 * v, 4);
+      ctx.bezierCurveTo(90 + 2 * v, 70, 52 + 14 * v, 116, 0 + 16 * v, 122);
+      ctx.bezierCurveTo(-52 + 14 * v, 116, -90 + 2 * v, 70, -92 + 4 * v, 4);
+      ctx.bezierCurveTo(-94 + 6 * v, -64, -62 + 8 * v, -112, 0, -112);
       ctx.closePath();
     };
     forma(ctx, rostoPath, COR.pele, 6);
-
-    // luz e sombra no rosto (recortado no formato do rosto)
     ctx.save(); ctx.beginPath(); rostoPath(); ctx.clip();
-    // sombra do lado que se afasta
     if (Math.abs(v) > 0.05) {
       ctx.fillStyle = `rgba(120,60,50,${0.18 * Math.abs(v)})`;
-      ctx.beginPath(); ctx.ellipse(-ladoOrelha * -1 * 110 * Math.sign(v), 10, 60, 140, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(110 * Math.sign(v), 10, 60, 140, 0, 0, Math.PI * 2); ctx.fill();
     }
     if (luz > 0) {
       const g = ctx.createLinearGradient(0, 130, 0, -120);
-      g.addColorStop(0, `rgba(255,214,170,${0.35 * luz})`);
-      g.addColorStop(0.45, 'rgba(255,214,170,0)');
+      g.addColorStop(0, `rgba(255,214,170,${0.35 * luz})`); g.addColorStop(0.45, 'rgba(255,214,170,0)');
       g.addColorStop(1, `rgba(30,12,48,${0.45 * luz})`);
       ctx.fillStyle = g; ctx.fillRect(-140, -140, 280, 280);
     }
+    // blush suave (gradiente)
+    if (!ob) for (const bx0 of [-50 + fx, 50 + fx]) {
+      const g = ctx.createRadialGradient(bx0, 50, 2, bx0, 50, 30);
+      g.addColorStop(0, 'rgba(226,120,112,0.32)'); g.addColorStop(1, 'rgba(226,120,112,0)');
+      ctx.fillStyle = g; ctx.fillRect(bx0 - 32, 18, 64, 64);
+    }
     ctx.restore();
 
-    // ----- bochechas (só no normal)
-    if (!ob) {
-      ctx.fillStyle = COR.bochecha;
-      ctx.beginPath(); ctx.ellipse(-50 + fx, 48, 20, 12, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(50 + fx, 48, 20 * (1 - 0.3 * Math.max(0, v)), 12, 0, 0, Math.PI * 2); ctx.fill();
-    }
-
-    // ----- olhos
+    // olhos
     const olhos = [{ cx: -38 + fx, esc: 1 - 0.22 * Math.max(0, -v) }, { cx: 38 + fx, esc: 1 - 0.22 * Math.max(0, v) }];
     for (const ol of olhos) {
       const sg = (ol.cx - fx) < 0 ? -1 : 1;
       const ox = olhar.x * 8 * sg, oy = olhar.y;
       ctx.save(); ctx.translate(ol.cx, 8); ctx.scale(ol.esc * sg, 1);
       if (ob) {
-        // arregalado, redondo, pupila pequena, olheira
         ctx.fillStyle = COR.olheira; ctx.beginPath(); ctx.ellipse(0, 26, 28, 10, 0, 0, Math.PI); ctx.fill();
         forma(ctx, () => ctx.ellipse(0, 0, 25, 27, 0, 0, Math.PI * 2), COR.olhoBranco, 5);
-        forma(ctx, () => ctx.ellipse(ox, oy * 7, 10, 10, 0, 0, Math.PI * 2), COR.iris, 0);
-        forma(ctx, () => ctx.ellipse(ox, oy * 7, 5, 5, 0, 0, Math.PI * 2), COR.pupila, 0);
-        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(ox + 4 * sg, oy * 7 - 4, 2.6, 2.6, 0, 0, Math.PI * 2); ctx.fill();
+        forma(ctx, () => circ(ctx, ox, oy * 7, 12.5), COR.iris, 0);
+        forma(ctx, () => circ(ctx, ox, oy * 7, 6.8), COR.pupila, 0);
+        ctx.fillStyle = '#fff'; ctx.beginPath(); circ(ctx, ox + 4.5 * sg, oy * 7 - 4.5, 3); ctx.fill();
       } else {
-        // amendoado, íris grande com brilho, cílios simples
         const abre = 1 - pis;
         ctx.save();
         ctx.beginPath(); ctx.moveTo(-26, 2); ctx.quadraticCurveTo(0, -24 * abre, 26, -2); ctx.quadraticCurveTo(0, 18 * abre, -26, 2); ctx.closePath();
         ctx.fillStyle = COR.olhoBranco; ctx.fill(); ctx.clip();
         forma(ctx, () => ctx.ellipse(ox, oy * 5, 14, 15, 0, 0, Math.PI * 2), COR.iris, 0);
-        forma(ctx, () => ctx.ellipse(ox, oy * 5, 7, 7, 0, 0, Math.PI * 2), COR.pupila, 0);
-        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(ox + 5 * sg, oy * 5 - 5, 4, 4, 0, 0, Math.PI * 2); ctx.fill();
+        forma(ctx, () => circ(ctx, ox, oy * 5, 7), COR.pupila, 0);
+        // brilho maior (dois pontos)
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); circ(ctx, ox + 5 * sg, oy * 5 - 5, 5.6); ctx.fill();
+        ctx.beginPath(); circ(ctx, ox - 5 * sg, oy * 5 + 5, 2.4); ctx.fill();
         ctx.restore();
-        // pálpebra de cima (grossa) + cílios
         forma(ctx, () => { ctx.moveTo(-28, 3); ctx.quadraticCurveTo(0, -26 * abre - 2, 28, -2); }, null, 6);
         forma(ctx, () => { ctx.moveTo(24, -6 * abre); ctx.lineTo(34, -14 * abre - 2); }, null, 4);
         forma(ctx, () => { ctx.moveTo(18, -14 * abre); ctx.lineTo(26, -24 * abre - 2); }, null, 4);
@@ -135,8 +116,8 @@
       ctx.restore();
     }
 
-    // ----- sobrancelhas marcadas (afinam na ponta)
-    const sob = ob ? -50 : -38;
+    // sobrancelhas marcadas; na obediência sobem
+    const sob = ob ? -58 : -38;
     for (const lado of [-1, 1]) {
       const ex = lado * 38 + fx, enc = (lado > 0 ? 1 - 0.22 * Math.max(0, v) : 1 - 0.22 * Math.max(0, -v));
       ctx.save(); ctx.translate(ex, sob); ctx.scale(lado * enc, 1);
@@ -148,128 +129,296 @@
       ctx.restore();
     }
 
-    // ----- nariz mínimo
+    // nariz mínimo
     forma(ctx, () => { ctx.moveTo(4 + fx * 1.25, 30); ctx.quadraticCurveTo(10 + fx * 1.4 + 6 * v, 50, -2 + fx * 1.3, 56); }, null, 4);
 
-    // ----- boca
+    // boca
     const bx = fx * 1.1;
-    if (ob) {
-      ctx.save(); ctx.translate(bx, 0); ctx.scale(1 - 0.28 * Math.abs(v), 1); ctx.translate(-bx, 0);
-      // sorriso largo demais, dentes à mostra, lábios definidos — sem deformar o rosto
-      forma(ctx, () => { ctx.moveTo(bx - 64, 72); ctx.quadraticCurveTo(bx, 128, bx + 64, 72); ctx.quadraticCurveTo(bx, 90, bx - 64, 72); ctx.closePath(); }, COR.dente, 0);
-      // linha de dentes discreta
-      ctx.strokeStyle = 'rgba(120,100,95,0.55)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(bx - 52, 84); ctx.quadraticCurveTo(bx, 100, bx + 52, 84); ctx.stroke();
-      // lábios
-      forma(ctx, () => { ctx.moveTo(bx - 68, 70); ctx.quadraticCurveTo(bx, 88, bx + 68, 70); ctx.quadraticCurveTo(bx, 80, bx - 68, 70); ctx.closePath(); }, COR.labio, 3);
-      forma(ctx, () => { ctx.moveTo(bx - 66, 72); ctx.quadraticCurveTo(bx, 134, bx + 66, 72); ctx.quadraticCurveTo(bx, 124, bx - 66, 72); ctx.closePath(); }, COR.labio, 3);
-      // cantos levantados
-      forma(ctx, () => { ctx.moveTo(bx - 70, 70); ctx.lineTo(bx - 76, 62); }, null, 4);
-      forma(ctx, () => { ctx.moveTo(bx + 70, 70); ctx.lineTo(bx + 76, 62); }, null, 4);
-      ctx.restore();
-    } else {
-      // sorriso bonito, lábio inferior cheio
-      forma(ctx, () => { ctx.moveTo(bx - 36, 78); ctx.quadraticCurveTo(bx, 96, bx + 36, 78); ctx.quadraticCurveTo(bx, 108, bx - 36, 78); ctx.closePath(); }, COR.labio, 3);
-      forma(ctx, () => { ctx.moveTo(bx - 38, 77); ctx.quadraticCurveTo(bx - 14, 84, bx, 80); ctx.quadraticCurveTo(bx + 14, 84, bx + 38, 77); }, null, 5);
-      forma(ctx, () => { ctx.moveTo(bx - 12, 101); ctx.quadraticCurveTo(bx, 104, bx + 12, 101); }, null, 3, 'rgba(255,220,210,0.6)');
-    }
+    if (ob) bocaObediencia(ctx, bx, v, fala);
+    else bocaNormal(ctx, bx, fala);
 
-    // ----- cabelo preso (por cima da testa), risca no meio, duas mechas soltas
+    // cabelo preso por cima da testa
     const rx = 6 * v;
     forma(ctx, () => {
-      ctx.moveTo(-98 + 4 * v, 14);
-      ctx.bezierCurveTo(-106 + 6 * v, -80, -60 + 8 * v, -122, rx, -122);
-      ctx.bezierCurveTo(60 + 8 * v, -122, 106 + 6 * v, -80, 98 + 4 * v, 14);
-      ctx.bezierCurveTo(90, -40, 60, -70, rx + 4, -74);
-      ctx.bezierCurveTo(-60, -70, -90, -40, -98 + 4 * v, 14);
+      ctx.moveTo(-96 + 4 * v, 14);
+      ctx.bezierCurveTo(-104 + 6 * v, -80, -60 + 8 * v, -122, rx, -122);
+      ctx.bezierCurveTo(60 + 8 * v, -122, 104 + 6 * v, -80, 96 + 4 * v, 14);
+      ctx.bezierCurveTo(88, -40, 60, -70, rx + 4, -74);
+      ctx.bezierCurveTo(-60, -70, -88, -40, -96 + 4 * v, 14);
       ctx.closePath();
     }, COR.cabelo, 6);
     forma(ctx, () => { ctx.moveTo(rx - 40, -104); ctx.quadraticCurveTo(rx - 10, -116, rx + 6, -96); }, null, 4, COR.cabeloBrilho);
     forma(ctx, () => { ctx.moveTo(rx + 30, -108); ctx.quadraticCurveTo(rx + 54, -100, rx + 66, -80); }, null, 4, COR.cabeloBrilho);
-    // mechas soltas emoldurando o rosto
+    // duas mechas soltas e onduladas, na frente da borda do rosto
     for (const lado of [-1, 1]) {
-      const mx = lado * (84 - 6 * lado * v) + 4 * v;
+      const b0 = lado * 46 + 8 * v;
       forma(ctx, () => {
-        ctx.moveTo(mx, -40);
-        ctx.bezierCurveTo(mx + lado * 14, 0, mx - lado * 12, 50, mx + lado * 6, 96);
-        ctx.bezierCurveTo(mx + lado * 14, 60, mx + lado * 18, 10, mx + lado * 9, -40);
+        ctx.moveTo(b0, -74);
+        ctx.bezierCurveTo(b0 + lado * 30, -50, b0 + lado * 18, -10, b0 + lado * 30, 24);
+        ctx.bezierCurveTo(b0 + lado * 40, 52, b0 + lado * 24, 78, b0 + lado * 34, 100);
+        ctx.bezierCurveTo(b0 + lado * 44, 78, b0 + lado * 54, 50, b0 + lado * 42, 22);
+        ctx.bezierCurveTo(b0 + lado * 32, -10, b0 + lado * 42, -50, b0 + lado * 14, -78);
         ctx.closePath();
-      }, COR.cabelo, 4);
+      }, COR.cabelo, 3);
+      forma(ctx, () => { ctx.moveTo(b0 + lado * 24, -40); ctx.bezierCurveTo(b0 + lado * 28, -10, b0 + lado * 32, 16, b0 + lado * 38, 40); }, null, 2.5, COR.cabeloBrilho);
     }
-
     ctx.restore();
   }
 
-  // ---------------------------------------------------------------- CAIO (mãos)
-  // pose: 'aberta' | 'segura' (dedos dobrados segurando algo) | 'celular'
-  // lado: 1 = mão direita, -1 = mão esquerda (vista de cima, POV)
-  // tremor: 0..1 (mente ou tem medo)  t: tempo em segundos (para o tremor)
+  function busto(ctx) {
+    // ombros com forma (caídos, arredondados) e braços sugeridos
+    forma(ctx, () => {
+      ctx.moveTo(-24, 160);
+      ctx.bezierCurveTo(-60, 168, -104, 176, -124, 196);
+      ctx.bezierCurveTo(-146, 216, -152, 250, -152, 300);
+      ctx.lineTo(-156, 400); ctx.lineTo(156, 400); ctx.lineTo(152, 300);
+      ctx.bezierCurveTo(152, 250, 146, 216, 124, 196);
+      ctx.bezierCurveTo(104, 176, 60, 168, 24, 160);
+      ctx.closePath();
+    }, COR.blusa, 6);
+    // costura dos braços
+    forma(ctx, () => { ctx.moveTo(-118, 238); ctx.bezierCurveTo(-112, 290, -114, 340, -118, 400); }, null, 4, COR.blusaSombra);
+    forma(ctx, () => { ctx.moveTo(118, 238); ctx.bezierCurveTo(112, 290, 114, 340, 118, 400); }, null, 4, COR.blusaSombra);
+    // pescoço mais curto e fino
+    forma(ctx, () => { ctx.moveTo(-22, 104); ctx.bezierCurveTo(-22, 130, -24, 150, -28, 168); ctx.quadraticCurveTo(0, 182, 28, 168); ctx.bezierCurveTo(24, 150, 22, 130, 22, 104); ctx.closePath(); }, COR.pele, 5);
+    forma(ctx, () => { ctx.moveTo(-20, 116); ctx.quadraticCurveTo(0, 132, 20, 116); ctx.lineTo(20, 106); ctx.lineTo(-20, 106); ctx.closePath(); }, COR.peleSombra, 0);
+    // gola definida (barra redonda)
+    forma(ctx, () => {
+      ctx.moveTo(-48, 162); ctx.quadraticCurveTo(0, 222, 48, 162);
+      ctx.lineTo(36, 160); ctx.quadraticCurveTo(0, 204, -36, 160); ctx.closePath();
+    }, COR.blusaGola, 5);
+    // clavículas discretas
+    forma(ctx, () => { ctx.moveTo(-30, 178); ctx.quadraticCurveTo(-18, 182, -10, 180); ctx.moveTo(30, 178); ctx.quadraticCurveTo(18, 182, 10, 180); }, null, 2.5, COR.peleSombra);
+  }
+
+  function bocaNormal(ctx, bx, fala) {
+    if (fala < 0.05) {
+      forma(ctx, () => { ctx.moveTo(bx - 36, 78); ctx.quadraticCurveTo(bx, 96, bx + 36, 78); ctx.quadraticCurveTo(bx, 108, bx - 36, 78); ctx.closePath(); }, COR.labio, 3);
+      forma(ctx, () => { ctx.moveTo(bx - 38, 77); ctx.quadraticCurveTo(bx - 14, 84, bx, 80); ctx.quadraticCurveTo(bx + 14, 84, bx + 38, 77); }, null, 5);
+      forma(ctx, () => { ctx.moveTo(bx - 12, 101); ctx.quadraticCurveTo(bx, 104, bx + 12, 101); }, null, 3, 'rgba(255,220,210,0.6)');
+      return;
+    }
+    const a = 8 + 20 * fala;
+    // boca aberta: interior escuro, dentes de cima, língua, lábios
+    forma(ctx, () => { ctx.moveTo(bx - 32, 80); ctx.quadraticCurveTo(bx, 74, bx + 32, 80); ctx.quadraticCurveTo(bx + 4, 82 + a * 1.4, bx - 32, 80); ctx.closePath(); }, COR.labioEsc, 4);
+    ctx.save(); ctx.beginPath(); ctx.moveTo(bx - 32, 80); ctx.quadraticCurveTo(bx, 74, bx + 32, 80); ctx.quadraticCurveTo(bx + 4, 82 + a * 1.4, bx - 32, 80); ctx.clip();
+    ctx.fillStyle = COR.dente; ctx.fillRect(bx - 30, 74, 60, 9);
+    ctx.fillStyle = '#c0565f'; ctx.beginPath(); ctx.ellipse(bx + 2, 82 + a * 1.1, 18, 9, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    forma(ctx, () => { ctx.moveTo(bx - 34, 80); ctx.quadraticCurveTo(bx - 14, 72, bx, 76); ctx.quadraticCurveTo(bx + 14, 72, bx + 34, 80); }, null, 5, COR.labio);
+    forma(ctx, () => { ctx.moveTo(bx - 26, 86); ctx.quadraticCurveTo(bx + 2, 82 + a * 1.4, bx + 26, 86); }, null, 6, COR.labio);
+  }
+
+  function bocaObediencia(ctx, bx, v, fala) {
+    ctx.save(); ctx.translate(bx, 0); ctx.scale(1 - 0.28 * Math.abs(v), 1); ctx.translate(-bx, 0);
+    const desce = 16 * fala;
+    const boca = () => { ctx.moveTo(bx - 64, 72); ctx.quadraticCurveTo(bx, 84, bx + 64, 72); ctx.quadraticCurveTo(bx, 130 + desce, bx - 64, 72); ctx.closePath(); };
+    forma(ctx, boca, COR.labioEsc, 0);
+    ctx.save(); ctx.beginPath(); boca(); ctx.clip();
+    // dentes de cima separados (poucos, largos)
+    const larg = [14, 17, 19, 19, 17, 14];
+    let xx = bx - 51;
+    for (let i = 0; i < 6; i++) {
+      const w = larg[i], yTopo = 74 + Math.abs(i - 2.5) * 1.5;
+      forma(ctx, () => ctx.roundRect(xx + 1, yTopo - 6, w - 2, 26 - Math.abs(i - 2.5) * 2.5, [0, 0, 6, 6]), COR.dente, 0);
+      xx += w;
+    }
+    // dentes de baixo (só aparecem um pouco)
+    xx = bx - 36;
+    for (let i = 0; i < 5; i++) {
+      forma(ctx, () => ctx.roundRect(xx + 1, 106 + desce, 13, 20, [6, 6, 0, 0]), '#e8e0d4', 0);
+      xx += 15;
+    }
+    ctx.restore();
+    // lábios definidos
+    forma(ctx, () => { ctx.moveTo(bx - 68, 70); ctx.quadraticCurveTo(bx, 88, bx + 68, 70); ctx.quadraticCurveTo(bx, 78, bx - 68, 70); ctx.closePath(); }, COR.labio, 3);
+    forma(ctx, () => { ctx.moveTo(bx - 66, 72); ctx.quadraticCurveTo(bx, 134 + desce, bx + 66, 72); ctx.quadraticCurveTo(bx, 124 + desce, bx - 66, 72); ctx.closePath(); }, COR.labio, 3);
+    forma(ctx, () => { ctx.moveTo(bx - 70, 70); ctx.lineTo(bx - 76, 62); }, null, 4);
+    forma(ctx, () => { ctx.moveTo(bx + 70, 70); ctx.lineTo(bx + 76, 62); }, null, 4);
+    ctx.restore();
+  }
+
+  // Marina de corpo inteiro (para escala no metrô/corredor). (x, y) = ponto entre os pés.
+  function marinaCorpo(ctx, x, y, s, o = {}) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    // pernas (jeans escuro) e tênis
+    for (const lado of [-1, 1]) {
+      forma(ctx, () => { ctx.moveTo(lado * 8, -560); ctx.lineTo(lado * 96, -560); ctx.lineTo(lado * 80, -40); ctx.lineTo(lado * 24, -40); ctx.closePath(); }, COR.jeans, 6);
+      forma(ctx, () => { ctx.moveTo(lado * 56, -500); ctx.lineTo(lado * 52, -60); }, null, 3, COR.jeansSombra);
+      forma(ctx, () => ctx.roundRect(lado > 0 ? 18 : -96, -48, 78, 46, [18, 18, 8, 8]), COR.tenis, 5);
+    }
+    // braços (mangas vermelhas) e mãos
+    for (const lado of [-1, 1]) {
+      forma(ctx, () => { ctx.moveTo(lado * 118, -940); ctx.quadraticCurveTo(lado * 168, -800, lado * 150, -560); ctx.lineTo(lado * 110, -560); ctx.quadraticCurveTo(lado * 120, -780, lado * 96, -900); ctx.closePath(); }, COR.blusa, 6);
+      forma(ctx, () => ctx.ellipse(lado * 132, -530, 24, 34, 0, 0, Math.PI * 2), COR.pele, 5);
+    }
+    // tronco (blusa por dentro da calça)
+    forma(ctx, () => { ctx.moveTo(-110, -960); ctx.quadraticCurveTo(-124, -760, -100, -560); ctx.lineTo(100, -560); ctx.quadraticCurveTo(124, -760, 110, -960); ctx.closePath(); }, COR.blusa, 6);
+    forma(ctx, () => ctx.roundRect(-104, -580, 208, 30, 6), COR.jeansSombra, 5);
+    ctx.restore();
+    // cabeça + busto (mesmo desenho do close)
+    marina(ctx, x, y - 1150 * s, s, o);
+  }
+
+  // =========================================================== CAIO (mãos, POV)
+  // pose: 'aberta' | 'segura' (dedos dobrados) | 'celular'
+  // lado: 1 = mão direita, -1 = mão esquerda (vista do dorso)
+  // tremor: 0..1  t: segundos (para o tremor)  telaCor, tela(ctx): conteúdo do celular
   function maoCaio(ctx, x, y, s, o = {}) {
     const lado = o.lado || 1, pose = o.pose || 'aberta', tr = o.tremor || 0, t = o.t || 0;
     const tx = tr * (Math.sin(t * 47) * 4 + Math.sin(t * 31) * 3), ty = tr * Math.sin(t * 53) * 3;
     ctx.save(); ctx.translate(x + tx, y + ty); ctx.rotate(o.rot || 0); ctx.scale(s * lado, s);
 
-    // manga da jaqueta + punho
-    forma(ctx, () => { ctx.roundRect(-78, 120, 156, 320, 36); }, COR.jaqueta, 6);
+    // manga + punho
+    forma(ctx, () => ctx.roundRect(-78, 120, 156, 320, 36), COR.jaqueta, 6);
     forma(ctx, () => { ctx.moveTo(-50, 200); ctx.quadraticCurveTo(-40, 300, -56, 430); }, null, 4, COR.jaquetaEsc);
-    forma(ctx, () => { ctx.roundRect(-74, 96, 148, 44, 14); }, COR.jaquetaEsc, 5);
-    // punho/pulso
-    forma(ctx, () => { ctx.roundRect(-46, 40, 92, 70, 20); }, COR.peleCaio, 5);
-    // pulseira vermelha com nó (sempre visível no pulso)
-    forma(ctx, () => { ctx.moveTo(-47, 74); ctx.quadraticCurveTo(0, 88, 47, 74); }, null, 9, COR.pulseira);
+    forma(ctx, () => ctx.roundRect(-74, 96, 148, 44, 14), COR.jaquetaEsc, 5);
+    forma(ctx, () => ctx.roundRect(-44, 40, 88, 70, 20), COR.peleCaio, 5);
+    // pulseira vermelha com nó
+    forma(ctx, () => { ctx.moveTo(-45, 74); ctx.quadraticCurveTo(0, 88, 45, 74); }, null, 9, COR.pulseira);
     forma(ctx, () => ctx.ellipse(10, 84, 10, 8, 0, 0, Math.PI * 2), COR.pulseira, 3);
     forma(ctx, () => { ctx.moveTo(10, 90); ctx.lineTo(4, 108); ctx.moveTo(12, 90); ctx.lineTo(20, 106); }, null, 4, COR.pulseira);
 
-    const dobra = pose === 'segura' ? 0.62 : 1;
-    // dedos: indicador, médio, anelar, mínimo (vista do dorso), polegar do lado de dentro
-    const dedos = [{ x: -36, c: 92, a: -0.10 }, { x: -12, c: 102, a: -0.03 }, { x: 13, c: 96, a: 0.04 }, { x: 36, c: 76, a: 0.12 }];
-    if (pose !== 'celular') {
-      for (const d of dedos) {
-        ctx.save(); ctx.translate(d.x, -46); ctx.rotate(d.a);
-        const c = d.c * dobra;
-        forma(ctx, () => { ctx.roundRect(-12, -c, 24, c + 14, 12); }, COR.peleCaio, 5);
-        // unha
-        forma(ctx, () => { ctx.roundRect(-7, -c + 4, 14, 16, 6); }, COR.unha, 3);
-        // juntas
-        forma(ctx, () => { ctx.moveTo(-6, -c * 0.45); ctx.quadraticCurveTo(0, -c * 0.45 - 4, 6, -c * 0.45); }, null, 3, COR.peleCaioSombra);
-        ctx.restore();
-      }
-    }
-    // palma/dorso
-    forma(ctx, () => {
-      ctx.moveTo(-50, 52); ctx.bezierCurveTo(-62, 0, -56, -48, -44, -56);
-      ctx.lineTo(46, -56); ctx.bezierCurveTo(58, -46, 60, 0, 48, 52); ctx.closePath();
-    }, COR.peleCaio, 6);
-    // nós dos dedos
-    for (const d of dedos) forma(ctx, () => { ctx.moveTo(d.x - 7, -40); ctx.quadraticCurveTo(d.x, -46, d.x + 7, -40); }, null, 3, COR.peleCaioSombra);
-    // tendões discretos
-    forma(ctx, () => { ctx.moveTo(-20, -30); ctx.lineTo(-14, 30); ctx.moveTo(14, -30); ctx.lineTo(10, 30); }, null, 2, 'rgba(160,100,70,0.35)');
-    // polegar
-    ctx.save(); ctx.translate(-50, 10); ctx.rotate(pose === 'segura' ? -0.5 : -0.9);
-    forma(ctx, () => { ctx.roundRect(-13, -78, 28, 92, 14); }, COR.peleCaio, 5);
-    forma(ctx, () => { ctx.roundRect(-7, -74, 16, 18, 7); }, COR.unha, 3);
-    ctx.restore();
+    if (pose === 'celular') { maoCelular(ctx, o); ctx.restore(); return; }
 
-    if (pose === 'celular') {
-      // celular trincado segurado pela mão (tela virada para o Caio)
-      ctx.save(); ctx.translate(0, -150);
-      forma(ctx, () => { ctx.roundRect(-92, -170, 184, 340, 26); }, COR.celular, 6);
-      forma(ctx, () => { ctx.roundRect(-78, -150, 156, 300, 14); }, o.telaCor || COR.tela, 0);
-      // trinca no canto (sempre igual)
-      ctx.strokeStyle = 'rgba(235,240,250,0.85)'; ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(50, -150); ctx.lineTo(30, -100); ctx.lineTo(44, -60); ctx.moveTo(30, -100); ctx.lineTo(-6, -84);
-      ctx.moveTo(78, -120); ctx.lineTo(44, -60); ctx.lineTo(70, -20); ctx.moveTo(44, -60); ctx.lineTo(18, -40);
-      ctx.stroke();
-      if (o.tela) o.tela(ctx);   // conteúdo da tela, desenhado em coordenadas da tela (centro 0,0)
+    // dedos com tamanhos variados (indicador, médio, anelar, mínimo)
+    const dobra = pose === 'segura' ? 0.6 : 1;
+    const dedos = [{ x: -35, c: 88, w: 23, a: -0.12 }, { x: -11, c: 102, w: 24, a: -0.04 }, { x: 13, c: 94, w: 23, a: 0.05 }, { x: 35, c: 70, w: 20, a: 0.16 }];
+    for (const d of dedos) {
+      ctx.save(); ctx.translate(d.x, -44); ctx.rotate(d.a);
+      const c = d.c * dobra;
+      forma(ctx, () => ctx.roundRect(-d.w / 2, -c, d.w, c + 16, d.w / 2), COR.peleCaio, 5);
+      if (pose === 'segura') {
+        forma(ctx, () => { ctx.moveTo(-d.w / 2 + 3, -c + 10); ctx.quadraticCurveTo(0, -c + 16, d.w / 2 - 3, -c + 10); }, null, 3, COR.peleCaioSombra);
+      } else {
+        forma(ctx, () => ctx.roundRect(-d.w / 2 + 5, -c + 4, d.w - 10, 15, 6), COR.unha, 3);
+        forma(ctx, () => { ctx.moveTo(-6, -c * 0.48); ctx.quadraticCurveTo(0, -c * 0.48 - 4, 6, -c * 0.48); }, null, 3, COR.peleCaioSombra);
+      }
       ctx.restore();
-      // dedos aparecendo na lateral e polegar por cima
-      for (let i = 0; i < 3; i++) forma(ctx, () => { ctx.roundRect(84, -250 + i * 46, 30, 38, 15); }, COR.peleCaio, 5);
-      forma(ctx, () => { ctx.roundRect(-112, -120, 36, 120, 18); }, COR.peleCaio, 5);
-      forma(ctx, () => { ctx.roundRect(-106, -114, 20, 22, 8); }, COR.unha, 3);
     }
+    // polegar em ângulo natural, saindo da base da mão
+    ctx.save(); ctx.translate(-44, 26); ctx.rotate(pose === 'segura' ? -0.42 : -0.62);
+    forma(ctx, () => {
+      ctx.moveTo(-14, 20); ctx.bezierCurveTo(-20, -10, -18, -50, -14, -76);
+      ctx.quadraticCurveTo(0, -94, 14, -76); ctx.bezierCurveTo(16, -50, 18, -10, 16, 20); ctx.closePath();
+    }, COR.peleCaio, 5);
+    forma(ctx, () => ctx.roundRect(-7, -82, 15, 18, 7), COR.unha, 3);
+    forma(ctx, () => { ctx.moveTo(-8, -40); ctx.quadraticCurveTo(0, -44, 8, -40); }, null, 3, COR.peleCaioSombra);
+    ctx.restore();
+    // dorso da mão (cobre a base dos dedos e do polegar)
+    forma(ctx, () => {
+      ctx.moveTo(-46, 52); ctx.bezierCurveTo(-60, 20, -56, -40, -44, -54);
+      ctx.lineTo(46, -54); ctx.bezierCurveTo(58, -40, 58, 10, 46, 52); ctx.closePath();
+    }, COR.peleCaio, 6);
+    for (const d of dedos) forma(ctx, () => { ctx.moveTo(d.x - 7, -38); ctx.quadraticCurveTo(d.x, -44, d.x + 7, -38); }, null, 3, COR.peleCaioSombra);
+    forma(ctx, () => { ctx.moveTo(-20, -28); ctx.lineTo(-14, 30); ctx.moveTo(14, -28); ctx.lineTo(10, 30); }, null, 2, 'rgba(160,100,70,0.35)');
     ctx.restore();
   }
 
-  window.Personagens = { marina, maoCaio, COR };
+  function maoCelular(ctx, o) {
+    // dedos ATRÁS do aparelho: só as pontas aparecem na borda direita
+    const dedos = [{ y: -262, c: 120, w: 30 }, { y: -218, c: 124, w: 31 }, { y: -174, c: 120, w: 30 }, { y: -134, c: 110, w: 26 }];
+    for (const d of dedos) {
+      forma(ctx, () => ctx.roundRect(-20, d.y - d.w / 2, d.c, d.w, d.w / 2), COR.peleCaio, 5);
+    }
+    // palma por baixo do aparelho
+    forma(ctx, () => {
+      ctx.moveTo(-46, 52); ctx.bezierCurveTo(-64, 10, -60, -20, -40, -30);
+      ctx.lineTo(70, -30); ctx.bezierCurveTo(82, -10, 66, 30, 46, 52); ctx.closePath();
+    }, COR.peleCaio, 6);
+    // aparelho
+    ctx.save(); ctx.translate(0, -150);
+    forma(ctx, () => ctx.roundRect(-92, -170, 184, 340, 26), COR.celular, 6);
+    forma(ctx, () => ctx.roundRect(-78, -150, 156, 300, 14), o.telaCor || COR.tela, 0);
+    if (o.tela) { ctx.save(); ctx.beginPath(); ctx.roundRect(-78, -150, 156, 300, 14); ctx.clip(); o.tela(ctx); ctx.restore(); }
+    // trinca no canto (sempre igual)
+    ctx.strokeStyle = 'rgba(235,240,250,0.85)'; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(50, -150); ctx.lineTo(30, -100); ctx.lineTo(44, -60); ctx.moveTo(30, -100); ctx.lineTo(-6, -84);
+    ctx.moveTo(78, -120); ctx.lineTo(44, -60); ctx.lineTo(70, -20); ctx.moveTo(44, -60); ctx.lineTo(18, -40);
+    ctx.stroke();
+    ctx.restore();
+    // polegar na frente, apoiado na borda esquerda
+    ctx.save(); ctx.translate(-62, 6); ctx.rotate(0.28);
+    forma(ctx, () => {
+      ctx.moveTo(-16, 30); ctx.bezierCurveTo(-22, -10, -20, -70, -14, -104);
+      ctx.quadraticCurveTo(2, -124, 16, -104); ctx.bezierCurveTo(20, -70, 20, -10, 18, 30); ctx.closePath();
+    }, COR.peleCaio, 5);
+    forma(ctx, () => ctx.roundRect(-8, -112, 17, 20, 8), COR.unha, 3);
+    ctx.restore();
+  }
+
+  // =========================================================== SECUNDÁRIOS (rosto simples)
+  // humor: 'rindo' | 'sorrindo' | 'seria'
+  function rostoSimples(ctx, humor) {
+    if (humor === 'rindo') {
+      forma(ctx, () => { ctx.moveTo(-46, 4); ctx.quadraticCurveTo(-32, -10, -18, 4); }, null, 5);
+      forma(ctx, () => { ctx.moveTo(18, 4); ctx.quadraticCurveTo(32, -10, 46, 4); }, null, 5);
+      forma(ctx, () => { ctx.moveTo(-22, 52); ctx.quadraticCurveTo(0, 82, 22, 52); ctx.closePath(); }, '#5a1622', 4);
+    } else {
+      forma(ctx, () => circ(ctx, -32, 4, 6.5), TRACO, 0);
+      forma(ctx, () => circ(ctx, 32, 4, 6.5), TRACO, 0);
+      if (humor === 'sorrindo') forma(ctx, () => { ctx.moveTo(-18, 54); ctx.quadraticCurveTo(0, 68, 18, 54); }, null, 5);
+      else forma(ctx, () => { ctx.moveTo(-14, 60); ctx.lineTo(14, 60); }, null, 5);
+    }
+  }
+  function cabecaBase(ctx, pele) {
+    forma(ctx, () => ctx.ellipse(0, 10, 86, 104, 0, 0, Math.PI * 2), pele, 6);
+  }
+  function ombros(ctx, cor, gola) {
+    forma(ctx, () => { ctx.moveTo(-140, 380); ctx.bezierCurveTo(-142, 230, -110, 186, -40, 176); ctx.lineTo(40, 176); ctx.bezierCurveTo(110, 186, 142, 230, 140, 380); ctx.closePath(); }, cor, 6);
+    forma(ctx, () => { ctx.moveTo(-26, 110); ctx.lineTo(-28, 184); ctx.quadraticCurveTo(0, 196, 28, 184); ctx.lineTo(26, 110); ctx.closePath(); }, gola.pele, 5);
+    forma(ctx, () => { ctx.moveTo(-38, 178); ctx.quadraticCurveTo(0, 214, 38, 178); }, null, 5);
+  }
+
+  // amigas: tipo 1 = cabelo castanho liso, blusa mostarda | tipo 2 = cabelo claro ondulado, blusa azul
+  function amiga(ctx, x, y, s, o = {}) {
+    const tipo = o.tipo || 1, humor = o.humor || 'sorrindo';
+    const c = tipo === 1 ? { cabelo: '#5a3a22', roupa: '#d9a93a', pele: '#d39f7e' } : { cabelo: '#9a6a36', roupa: '#4f7fa8', pele: '#e2b28e' };
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(o.inclinacao || 0);
+    forma(ctx, () => { ctx.moveTo(-104, 130); ctx.bezierCurveTo(-120, -60, -80, -116, 0, -116); ctx.bezierCurveTo(80, -116, 120, -60, 104, 130); ctx.closePath(); }, c.cabelo, 6);
+    ombros(ctx, c.roupa, { pele: c.pele });
+    cabecaBase(ctx, c.pele);
+    if (tipo === 1) forma(ctx, () => { ctx.moveTo(-88, 0); ctx.bezierCurveTo(-80, -90, 40, -110, 88, -10); ctx.bezierCurveTo(40, -60, -40, -60, -88, 0); ctx.closePath(); }, c.cabelo, 5);
+    else for (let i = 0; i < 7; i++) forma(ctx, () => circ(ctx, -66 + i * 22, -76 + Math.abs(i - 3) * 9, 26), c.cabelo, 4);
+    rostoSimples(ctx, humor);
+    ctx.restore();
+  }
+
+  // Rafa: amigo do Caio. Cabelo curto cacheado, camiseta verde-água.
+  function rafa(ctx, x, y, s, o = {}) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ombros(ctx, '#2f8a86', { pele: '#8d5a3b' });
+    cabecaBase(ctx, '#8d5a3b');
+    forma(ctx, () => ctx.ellipse(-86, 18, 14, 22, 0, 0, Math.PI * 2), '#8d5a3b', 5);
+    forma(ctx, () => ctx.ellipse(86, 18, 14, 22, 0, 0, Math.PI * 2), '#8d5a3b', 5);
+    for (let i = 0; i < 8; i++) forma(ctx, () => circ(ctx, -70 + i * 20, -78 + Math.abs(i - 3.5) * 6, 22), '#1f1714', 4);
+    forma(ctx, () => { ctx.moveTo(-48, -22); ctx.lineTo(-18, -26); ctx.moveTo(18, -26); ctx.lineTo(48, -22); }, null, 6);
+    rostoSimples(ctx, o.humor || 'sorrindo');
+    ctx.restore();
+  }
+
+  // Senhora da feira: lenço verde-oliva, xale cinza-arroxeado, brincos dourados, rugas.
+  function senhora(ctx, x, y, s, o = {}) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ombros(ctx, '#5a4d66', { pele: '#b07a58' });
+    forma(ctx, () => { ctx.moveTo(-140, 300); ctx.quadraticCurveTo(0, 250, 140, 300); ctx.lineTo(140, 380); ctx.lineTo(-140, 380); ctx.closePath(); }, '#4a3f55', 5);
+    cabecaBase(ctx, '#b07a58');
+    // lenço
+    forma(ctx, () => { ctx.moveTo(-96, 40); ctx.bezierCurveTo(-110, -100, 110, -100, 96, 40); ctx.bezierCurveTo(80, -40, -80, -40, -96, 40); ctx.closePath(); }, '#6b6a3a', 6);
+    forma(ctx, () => { ctx.moveTo(-60, -60); ctx.lineTo(-30, -40); ctx.moveTo(10, -70); ctx.lineTo(30, -46); }, null, 3, '#55542d');
+    // cabelo grisalho aparecendo
+    forma(ctx, () => { ctx.moveTo(-80, 30); ctx.quadraticCurveTo(-70, -10, -50, -24); ctx.lineTo(-58, 30); ctx.closePath(); }, '#cfc8c0', 3);
+    forma(ctx, () => { ctx.moveTo(80, 30); ctx.quadraticCurveTo(70, -10, 50, -24); ctx.lineTo(58, 30); ctx.closePath(); }, '#cfc8c0', 3);
+    // olhos semicerrados, rugas, boca fina
+    forma(ctx, () => { ctx.moveTo(-44, 6); ctx.lineTo(-20, 6); ctx.moveTo(20, 6); ctx.lineTo(44, 6); }, null, 6);
+    forma(ctx, () => { ctx.moveTo(-50, 18); ctx.quadraticCurveTo(-40, 24, -30, 20); ctx.moveTo(50, 18); ctx.quadraticCurveTo(40, 24, 30, 20); }, null, 2.5, '#7a4e36');
+    forma(ctx, () => { ctx.moveTo(-36, 44); ctx.quadraticCurveTo(-42, 60, -34, 74); ctx.moveTo(36, 44); ctx.quadraticCurveTo(42, 60, 34, 74); }, null, 2.5, '#7a4e36');
+    forma(ctx, () => { ctx.moveTo(-16, 64); ctx.lineTo(16, 64); }, null, 5);
+    forma(ctx, () => circ(ctx, -86, 44, 7), '#d8b04a', 3);
+    forma(ctx, () => circ(ctx, 86, 44, 7), '#d8b04a', 3);
+    ctx.restore();
+  }
+
+  window.Personagens = { marina, marinaCorpo, maoCaio, amiga, rafa, senhora, COR };
 })();
