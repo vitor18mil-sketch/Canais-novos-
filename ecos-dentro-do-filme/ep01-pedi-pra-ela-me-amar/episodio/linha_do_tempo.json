@@ -2014,7 +2014,7 @@
 {
 "p": "sempre",
 "ini": 98.378,
-"perigo": true
+"perigo": false
 },
 {
 "p": "foi",
@@ -3521,7 +3521,7 @@
 {
 "p": "sempre,",
 "ini": 166.666,
-"perigo": true
+"perigo": false
 },
 {
 "p": "sem",
@@ -12122,7 +12122,7 @@
 "responde": 158.335,
 "apaga_luz": 159.935,
 "aperta": 161.135,
-"acende": 423.411,
+"acende_luz": 162.335,
 "fn18": 166.335,
 "fn19": 168.694,
 "vira_porta": 171.089,
@@ -12193,6 +12193,7 @@
 "f26": 408.642,
 "f27": 418.05,
 "apaga": 421.411,
+"acende": 423.411,
 "apita": 424.411,
 "respiro_mae": 428.011,
 "f28": 432.011,

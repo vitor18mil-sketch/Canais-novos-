@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ECOS DO ALÉM — Ep.01 — Pedi pra ela me amar. Ela obedeceu.</title>
+<style>html,body{margin:0;background:#000}canvas{display:block;width:1920px;height:1080px}</style>
+</head>
+<body>
+<canvas id="tela" width="1920" height="1080"></canvas>
+<script src="../../personagens/personagens.js"></script>
+<script src="linha_do_tempo.js"></script>
+<script src="motor.js"></script>
+<script src="cenas1.js"></script>
+<script src="cenas2.js"></script>
+<script src="cenas3.js"></script>
+<script>
+// render(t): desenha o instante t (segundos) do episódio inteiro.
+const DURACAO = TL.duracao;
+function render(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1;
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  const cena = TL.cenas.find(c => t >= c.ini && t < c.fim) || TL.cenas[TL.cenas.length - 1];
+  const f = CENA[cena.nome];
+  let r = null;
+  if (f) r = f(t, t - cena.ini, cena);
+  else { texto(ctx, cena.nome, W / 2, H / 2, 80, '#555', 800); }
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1;
+  if (!(r && r.semLegenda)) legenda(t);
+}
+window.render = render; window.DURACAO = DURACAO;
+if (!location.search.includes('gravar')) {
+  const ini = performance.now(), t0 = parseFloat((location.hash || '#0').slice(1)) || 0;
+  document.fonts.load(`800 60px ${FONTE}`).then(() => (function loop() { render((t0 + (performance.now() - ini) / 1000) % DURACAO); requestAnimationFrame(loop); })());
+}
+</script>
+</body>
+</html>

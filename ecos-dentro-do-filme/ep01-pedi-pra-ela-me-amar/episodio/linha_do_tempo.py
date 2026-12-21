@@ -47,7 +47,7 @@ ROTEIRO = [
     ('cena', 'quarto'),
     ('p', 1.4), ('m', 'msgs', 0), ('p', 6.4), ('f', 'n17', 0),
     ('m', 'responde', 0.3), ('p', 1.6), ('m', 'apaga_luz', 0), ('p', 1.2), ('m', 'aperta', 0), ('p', 1.2),
-    ('m', 'acende', 0), ('p', 1.6),
+    ('m', 'acende_luz', 0), ('p', 1.6),
     ('cena', 'padaria'),
     ('p', 2.4), ('f', 'n18', 0), ('f', 'n19', 0.4), ('m', 'vira_porta', 0.2), ('p', 1.4),
     ('f', 'n20', 0), ('f', 'n21', 0.3), ('f', 'n22', 0.3),
@@ -120,7 +120,7 @@ def boca(mp3, dur):
     return [round(min(1.0, max(0.0, (e / pico - 0.12) / 0.88)), 2) for e in env]
 
 
-def frases(al, ini):
+def frases(al, ini, perigo=True):
     # palavras com o tempo de início (sem as marcas [whispers] etc.), agrupadas por frase
     ch, st = al['characters'], al['character_start_times_seconds']
     txt = ''.join(ch)
@@ -139,7 +139,7 @@ def frases(al, ini):
     if buf: palavras.append((buf, t0))
     out, atual = [], []
     for p, s in palavras:
-        atual.append({'p': p, 'ini': round(ini + s, 3), 'perigo': re.sub(r'\W', '', p.lower()) in PERIGO})
+        atual.append({'p': p, 'ini': round(ini + s, 3), 'perigo': perigo and re.sub(r'\W', '', p.lower()) in PERIGO})
         if re.search(r'[.?!…]$', p) and len(atual) >= 2 or len(atual) >= 7:
             out.append(atual); atual = []
     if atual: out.append(atual)
@@ -165,7 +165,7 @@ for item in ROTEIRO:
         base = os.path.join(VOZES, 'falas', f"{f['id']}_{f['quem']}")
         d = duracao(base + '.mp3')
         al = json.load(open(base + '.json'))
-        fr = frases(al, t)
+        fr = frases(al, t, f.get('ato') not in ('0', '1b') and f['quem'] != 'atendente')
         for i, x in enumerate(fr):
             x['fim'] = round(fr[i + 1]['ini'] if i + 1 < len(fr) else t + d, 3)
         falas.append({'id': f['id'], 'quem': f['quem'], 'tipo': f.get('tipo', ''), 'ini': round(t, 3), 'fim': round(t + d, 3),

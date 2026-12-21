@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ECOS DO ALÉM — Ep.01 — cortes verticais 9:16</title>
+<style>html,body{margin:0;background:#000}#tela{display:none}#vert{display:block;width:1080px;height:1920px}</style>
+</head>
+<body>
+<canvas id="tela" width="1920" height="1080"></canvas>
+<canvas id="vert" width="1080" height="1920"></canvas>
+<script src="../../personagens/personagens.js"></script>
+<script src="linha_do_tempo.js"></script>
+<script src="motor.js"></script>
+<script src="cenas1.js"></script>
+<script src="cenas2.js"></script>
+<script src="cenas3.js"></script>
+<script>
+// Corte vertical: desenha o quadro 16:9, recorta 9:16 seguindo o centro de interesse e põe a legenda maior.
+const vc = document.getElementById('vert').getContext('2d');
+const VW = 1080, VH = 1920, ESC = VH / H, LARG = VW / ESC;   // largura recortada do quadro 16:9
+function centro(t) {
+  const cena = TL.cenas.find(c => t >= c.ini && t < c.fim);
+  if (!cena) return 960;
+  if (cena.nome === 'feira') {
+    if (t >= M.giro_senhora && t < M.giro_volta) return 960;
+    return lerp(1250, 960, entre(t, M.vira, M.close));
+  }
+  if (cena.nome === 'corredor' && t >= tf('31') && t < M.preto) return 840;
+  if (cena.nome === 'mercado' || cena.nome === 'ponto' || cena.nome === 'feira_longe') return 1180;
+  return 960;
+}
+function legendaVertical(t) {
+  for (const f of TL.falas) {
+    if (t < f.ini - 0.02 || t > f.fim + 0.3) continue;
+    let fr = null; for (const x of f.frases) if (x.ini <= t + 0.02) fr = x;
+    if (!fr) continue;
+    const pensa = f.tipo === 'pensa';
+    vc.font = `${pensa ? 'italic ' : ''}800 74px ${FONTE}`; vc.textBaseline = 'middle'; vc.textAlign = 'left'; vc.lineJoin = 'round';
+    const esp = vc.measureText(' ').width;
+    // quebra a frase inteira em linhas de até 960 px (posição fixa enquanto as palavras aparecem)
+    const linhas = [[]]; let w = 0;
+    for (const p of fr.palavras) {
+      const pw = vc.measureText(p.p).width;
+      if (w + pw > 960 && linhas[linhas.length - 1].length) { linhas.push([]); w = 0; }
+      linhas[linhas.length - 1].push(p); w += pw + esp;
+    }
+    linhas.forEach((ln, i) => {
+      const tot = ln.reduce((s, p) => s + vc.measureText(p.p).width + esp, -esp);
+      let x = VW / 2 - tot / 2; const y = 1440 + i * 92 - (linhas.length - 1) * 46;
+      for (const p of ln) {
+        const pw = vc.measureText(p.p).width;
+        if (p.ini <= t + 0.04) {
+          vc.lineWidth = 14; vc.strokeStyle = '#000'; vc.strokeText(p.p, x, y);
+          vc.fillStyle = p.perigo ? '#ff3b4e' : '#fff'; vc.fillText(p.p, x, y);
+        }
+        x += pw + esp;
+      }
+    });
+  }
+}
+function renderVertical(t) {
+  SEM_LEGENDA = true;
+  renderQuadro(t);
+  const cx = clamp(centro(t), LARG / 2, W - LARG / 2);
+  vc.setTransform(1, 0, 0, 1, 0, 0); vc.fillStyle = '#000'; vc.fillRect(0, 0, VW, VH);
+  vc.drawImage(cv, cx - LARG / 2, 0, LARG, H, 0, 0, VW, VH);
+  const cena = TL.cenas.find(c => t >= c.ini && t < c.fim);
+  const telaCheia = (cena && cena.nome === 'feira' && t >= M.titulo) || t >= M.preto;
+  if (telaCheia) { // título e cartela: redesenha centralizado para caber em pé
+    const cart = t >= M.cartela;
+    vc.fillStyle = cart ? '#050307' : '#000'; vc.fillRect(0, 0, VW, VH);
+    vc.save(); vc.translate(VW / 2, VH / 2); const k = cart ? 0.95 : 0.85; vc.scale(k, k); vc.drawImage(cv, -W / 2, -H / 2); vc.restore();
+  } else legendaVertical(t);
+}
+// mesma função de desenho do episódio
+function renderQuadro(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1;
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  const cena = TL.cenas.find(c => t >= c.ini && t < c.fim) || TL.cenas[TL.cenas.length - 1];
+  const f = CENA[cena.nome]; if (f) f(t, t - cena.ini, cena);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1;
+}
+window.render = renderVertical; window.DURACAO = TL.duracao;
+</script>
+</body>
+</html>
