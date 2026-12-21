@@ -274,10 +274,12 @@
     forma(ctx, () => { ctx.moveTo(-50, 200); ctx.quadraticCurveTo(-40, 300, -56, 430); }, null, 4, COR.jaquetaEsc);
     forma(ctx, () => ctx.roundRect(-74, 96, 148, 44, 14), COR.jaquetaEsc, 5);
     forma(ctx, () => ctx.roundRect(-44, 40, 88, 70, 20), COR.peleCaio, 5);
-    // pulseira vermelha com nó
-    forma(ctx, () => { ctx.moveTo(-45, 74); ctx.quadraticCurveTo(0, 88, 45, 74); }, null, 9, COR.pulseira);
-    forma(ctx, () => ctx.ellipse(10, 84, 10, 8, 0, 0, Math.PI * 2), COR.pulseira, 3);
-    forma(ctx, () => { ctx.moveTo(10, 90); ctx.lineTo(4, 108); ctx.moveTo(12, 90); ctx.lineTo(20, 106); }, null, 4, COR.pulseira);
+    // pulseira vermelha com nó (semPulseira: antes de amarrar; pulseira só na mão direita)
+    if (!o.semPulseira) {
+      forma(ctx, () => { ctx.moveTo(-45, 74); ctx.quadraticCurveTo(0, 88, 45, 74); }, null, 9, COR.pulseira);
+      forma(ctx, () => ctx.ellipse(10, 84, 10, 8, 0, 0, Math.PI * 2), COR.pulseira, 3);
+      forma(ctx, () => { ctx.moveTo(10, 90); ctx.lineTo(4, 108); ctx.moveTo(12, 90); ctx.lineTo(20, 106); }, null, 4, COR.pulseira);
+    }
 
     if (pose === 'celular') { maoCelular(ctx, o); ctx.restore(); return; }
 
