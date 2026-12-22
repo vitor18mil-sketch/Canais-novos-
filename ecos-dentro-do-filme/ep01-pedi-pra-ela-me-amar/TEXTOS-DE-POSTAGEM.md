@@ -69,7 +69,7 @@ Ela tá na porta. Sua mãe tá ligando. O que você faz?
 Comenta PORTA ou MÃE 👇
 Episódio completo no vídeo relacionado 👆
 #terror #pov #oquevocefaria #shorts
-**Comentário fixado:** PORTA 🚪 ou MÃE 📱? A resposta muda o próximo episódio.
+**Comentário fixado:** PORTA 🚪 ou MÃE 📱? Quero ver quem tem coragem.
 
 ---------------------------------------------------------------
 ## TIKTOK (mesmos 3 vídeos, mesmos dias; pode postar 1 h depois do YouTube)
@@ -90,6 +90,6 @@ a senhora da feira avisou. eu não escutei 🔴 parte 2 #terror #pov #historiade
 **Texto da capa:** PORTA OU MÃE?
 **Legenda:**
 você tem um segundo. porta ou mãe? 👇 #terror #pov #oquevocefaria #historiadeterror #ecosdoalem
-**Comentário fixado:** quem escolher certo descobre na parte 4 👀
+**Comentário fixado:** a resposta vem na continuação 👀
 
 Dica: na bio do TikTok, "Episódio completo no YouTube: Ecos do Além" (com o link do canal).
