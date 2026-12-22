@@ -160,6 +160,27 @@ function acabamento(t, o = {}) {
   ctx.restore();
 }
 
+// ---------- insertos (cortes para detalhe): nenhum plano parado passa de ~6 s ----------
+const inserto = (t, lista) => lista.find(([a, b]) => t >= a && t < b);
+// close no olho dela, aberto demais, sem piscar
+function closeOlho(t, a, fundo = ['#1a1020', '#2a1a28']) {
+  ctx.fillStyle = gradV(0, H, fundo); ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 9; i++) brilho(ruido(i) * W, ruido(i * 3) * H, 120, 'rgba(255,200,140,A)', 0.12);
+  const S = 5.2 + (t - a) * 0.12; cam({}); naMao(t, 0.5);
+  marina(960 - 38 * S + C.px, 540 - 8 * S + C.py, S, { t, modo: 'obediencia', olhar: { x: -0.1, y: 0 } });
+  acabamento(t, { vinheta: 0.8 });
+}
+// close no pulso dele: a pulseira apertando
+function closePulso(t, a, fundo = '#2a2030', aperta = 0.6) {
+  ctx.fillStyle = fundo; ctx.fillRect(0, 0, W, H); cam({}); naMao(t, 1.2);
+  ctx.save(); ctx.translate(960 + C.px, 620 + C.py); ctx.rotate(-0.25); ctx.scale(3.4 + (t - a) * 0.1, 3.4 + (t - a) * 0.1);
+  P.maoCaio(ctx, 0, 0, 1, { pose: 'aberta', lado: 1, t, tremor: 0.8 });
+  forma(() => { ctx.moveTo(-48, 74); ctx.quadraticCurveTo(0, 88 - 8 * aperta, 48, 74); }, null, 9 + 5 * aperta, COR.pulseira);
+  brilho(0, 80, 90, 'rgba(255,40,60,A)', 0.35 * aperta);
+  ctx.restore();
+  acabamento(t, { vinheta: 0.75 });
+}
+
 // ---------- Marina com boca automática ----------
 function marina(x, y, s, o = {}) {
   o = Object.assign({}, o);
@@ -168,6 +189,8 @@ function marina(x, y, s, o = {}) {
 }
 function marinaCorpo(x, y, s, o = {}) {
   o = Object.assign({}, o);
+  if (o.modo === 'obediencia' && o.parada === undefined) o.parada = true; // obediência: o corpo não respira
+  if (o.sombra !== false) K.sombra(x, y, s);
   if (o.fala === undefined) o.fala = bocaDe('marina', o.t ?? 0);
   P.marinaCorpo(ctx, x, y, s, o);
 }
@@ -183,8 +206,8 @@ function piscaAuto(t, semente = 0) { // pisca a cada ~3 s
 // pose: 'aberta' (dorso) | 'palma' (palma pra cima, oferecendo) | 'segura' (segura algo: desenha depois via o.objeto)
 function maoMarina(x, y, s, rot = 0, o = {}) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
-  forma(() => retR(-62, 90, 124, 360, 34), COR.blusa, 6);
-  forma(() => { ctx.moveTo(-40, 150); ctx.quadraticCurveTo(-30, 260, -44, 440); }, null, 4, COR.blusaSombra);
+  forma(() => { ctx.moveTo(-62, 120); ctx.lineTo(-78, 1400); ctx.lineTo(78, 1400); ctx.lineTo(62, 120); ctx.quadraticCurveTo(62, 90, 30, 90); ctx.lineTo(-30, 90); ctx.quadraticCurveTo(-62, 90, -62, 120); ctx.closePath(); }, COR.blusa, 6);
+  forma(() => { ctx.moveTo(-40, 150); ctx.quadraticCurveTo(-30, 260, -44, 440); ctx.moveTo(30, 300); ctx.quadraticCurveTo(44, 400, 30, 520); }, null, 4, COR.blusaSombra);
   forma(() => retR(-58, 76, 116, 34, 12), COR.blusaGola, 5);
   forma(() => retR(-34, 20, 68, 70, 18), COR.pele, 5);
   if (o.fio) {
@@ -207,6 +230,7 @@ function maoMarina(x, y, s, rot = 0, o = {}) {
     for (let i = 0; i < 4; i++) {
       const dx = -27 + i * 18, c = [70, 80, 74, 58][i] * dob;
       forma(() => retR(dx - 9, -40 - c, 18, c + 14, 9), COR.pele, 5);
+      if (pose !== 'segura') { forma(() => retR(dx - 5, -36 - c, 10, 13, 5), '#e8b8a0', 2); forma(() => { ctx.moveTo(dx - 5, -40 - c * 0.45); ctx.quadraticCurveTo(dx, -43 - c * 0.45, dx + 5, -40 - c * 0.45); }, null, 2, COR.peleSombra); }
     }
     forma(() => { ctx.save(); ctx.translate(-40, -6); ctx.rotate(-0.6); retR(-10, -62, 20, 66, 10); ctx.restore(); }, COR.pele, 5);
     forma(() => { ctx.moveTo(-40, 30); ctx.bezierCurveTo(-50, 0, -46, -36, -38, -46); ctx.lineTo(38, -46); ctx.bezierCurveTo(48, -30, 48, 10, 40, 30); ctx.closePath(); }, COR.pele, 6);
@@ -308,7 +332,7 @@ function olhosRosto(humor) {
 // pessoa: busto completo; o = {pele, cabelo:'curto'|'longo'|'coque'|'careca'|'bone', corCabelo, roupa, humor, fala, avental, virada}
 function pessoa(x, y, s, o = {}) {
   const pele = o.pele || '#c99572', roupa = o.roupa || '#55606e', cc = o.corCabelo || '#2a1d18';
-  ctx.save(); ctx.translate(x, y); ctx.scale(s * (o.espelho ? -1 : 1), s); ctx.rotate(o.inclinacao || 0);
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * (o.espelho ? -1 : 1), s);
   if (o.cabelo === 'longo') forma(() => { ctx.moveTo(-100, 130); ctx.bezierCurveTo(-116, -60, -80, -116, 0, -116); ctx.bezierCurveTo(80, -116, 116, -60, 100, 130); ctx.closePath(); }, cc, 6);
   // ombros e roupa
   forma(() => { ctx.moveTo(-140, 380); ctx.bezierCurveTo(-142, 230, -110, 186, -40, 176); ctx.lineTo(40, 176); ctx.bezierCurveTo(110, 186, 142, 230, 140, 380); ctx.closePath(); }, roupa, 6);
@@ -323,6 +347,9 @@ function pessoa(x, y, s, o = {}) {
     forma(() => elipse(-96, 268, 26, 22), pele, 5);
     forma(() => elipse(96, 282, 26, 22), pele, 5);
   }
+  // a cabeça inclina no pescoço; ombros e corpo ficam no lugar (nada se parte no meio)
+  ctx.translate(0, 150); ctx.rotate(o.inclinacao || 0); ctx.translate(0, -150);
+  if (o.inclinacao) forma(() => { ctx.moveTo(-26, 110); ctx.lineTo(-26, 160); ctx.lineTo(26, 160); ctx.lineTo(26, 110); ctx.closePath(); }, pele, 0);
   forma(() => elipse(-84, 18, 13, 20), pele, 5);
   forma(() => elipse(84, 18, 13, 20), pele, 5);
   forma(() => elipse(0, 10, 86, 104), pele, 6);
@@ -365,13 +392,59 @@ function silhueta(x, y, s, cor, bob = 0) {
   ctx.beginPath(); retR(x - 58 * s, y - 165 * s + bob, 116 * s, 230 * s, 40 * s); ctx.fill();
 }
 
+// ---------- braços de corpo inteiro para figurantes e amigas ----------
+// pose: 'solta' | 'cruzados' | 'bolso' | 'celular' (olhando o celular) | 'cesta' | 'copo'
+function bracosCorpo(x, yCab, y, s, roupa, pele, pose, frente) {
+  const ombro = yCab + 320 * s, quadril = y - 560 * s;
+  const braco = (l, ex, ey, cx) => forma(() => { ctx.moveTo(x + l * 120 * s, ombro); ctx.quadraticCurveTo(x + l * cx * s, ombro + 200 * s, x + l * ex * s, ey); ctx.lineTo(x + l * (ex - 36) * s, ey + 4 * s); ctx.quadraticCurveTo(x + l * (cx - 46) * s, ombro + 190 * s, x + l * 96 * s, ombro + 20 * s); ctx.closePath(); }, roupa, 5 * s);
+  const mao = (mx, my) => forma(() => elipse(mx, my, 22 * s, 28 * s), pele, 4 * s);
+  if (!frente) { // parte de trás (antes do tronco)
+    for (const l of [-1, 1]) {
+      if (pose === 'cruzados') braco(l, 160, ombro + 230 * s, 170);
+      else if (pose === 'bolso') braco(l, 112, quadril - 30 * s, 190);
+      else if ((pose === 'celular' || pose === 'copo') && l === 1) braco(1, 160, ombro + 260 * s, 175);
+      else if (pose === 'celular' && l === -1) braco(-1, 160, ombro + 260 * s, 175);
+      else if (pose === 'cesta' && l === 1) { braco(1, 140, quadril + 10 * s, 168); mao(x + 124 * s, quadril + 30 * s); }
+    }
+    return;
+  }
+  for (const l of [-1, 1]) { // braços soltos por cima do tronco, com contorno
+    const usado = pose === 'cruzados' || pose === 'bolso' || pose === 'celular' || ((pose === 'copo' || pose === 'cesta') && l === 1);
+    if (!usado) { forma(() => { ctx.moveTo(x + l * 104 * s, ombro - 10 * s); ctx.quadraticCurveTo(x + l * 176 * s, ombro + 40 * s, x + l * 156 * s, quadril); ctx.lineTo(x + l * 114 * s, quadril); ctx.quadraticCurveTo(x + l * 126 * s, ombro + 200 * s, x + l * 96 * s, ombro + 30 * s); ctx.closePath(); }, roupa, 5 * s); mao(x + l * 136 * s, quadril + 24 * s); }
+  }
+  if (pose === 'cruzados') { forma(() => retR(x - 140 * s, ombro + 210 * s, 280 * s, 66 * s, 32 * s), roupa, 5 * s); mao(x - 112 * s, ombro + 240 * s); mao(x + 116 * s, ombro + 256 * s); }
+  if (pose === 'celular') {
+    for (const l of [-1, 1]) forma(() => { ctx.moveTo(x + l * 150 * s, ombro + 260 * s); ctx.quadraticCurveTo(x + l * 90 * s, ombro + 250 * s, x + l * 30 * s, ombro + 170 * s); }, null, 40 * s, roupa);
+    forma(() => retR(x - 34 * s, ombro + 90 * s, 68 * s, 110 * s, 10 * s), '#1d1b24', 4 * s);
+    ctx.fillStyle = 'rgba(150,190,240,0.8)'; ctx.fillRect(x - 26 * s, ombro + 100 * s, 52 * s, 86 * s);
+    mao(x - 30 * s, ombro + 180 * s); mao(x + 30 * s, ombro + 180 * s);
+  }
+  if (pose === 'copo') {
+    forma(() => { ctx.moveTo(x + 150 * s, ombro + 260 * s); ctx.quadraticCurveTo(x + 100 * s, ombro + 240 * s, x + 50 * s, ombro + 180 * s); }, null, 40 * s, roupa);
+    forma(() => { ctx.moveTo(x + 14 * s, ombro + 60 * s); ctx.lineTo(x + 86 * s, ombro + 60 * s); ctx.lineTo(x + 78 * s, ombro + 170 * s); ctx.lineTo(x + 22 * s, ombro + 170 * s); ctx.closePath(); }, 'rgba(230,210,160,0.85)', 4 * s);
+    mao(x + 50 * s, ombro + 170 * s);
+  }
+  if (pose === 'cesta') {
+    forma(() => { ctx.moveTo(x + 70 * s, quadril + 40 * s); ctx.quadraticCurveTo(x + 124 * s, quadril - 60 * s, x + 180 * s, quadril + 40 * s); }, null, 7 * s, '#4a4a52');
+    forma(() => { ctx.moveTo(x + 60 * s, quadril + 40 * s); ctx.lineTo(x + 190 * s, quadril + 40 * s); ctx.lineTo(x + 176 * s, quadril + 140 * s); ctx.lineTo(x + 74 * s, quadril + 140 * s); ctx.closePath(); }, '#3f6f8e', 4 * s);
+    for (const [cx, cor] of [[96, '#e0b84a'], [130, '#6c8f4e'], [160, '#e8e2d2']]) forma(() => elipse(x + cx * s, quadril + 34 * s, 18 * s, 14 * s), cor, 3 * s);
+  }
+}
+
 // ---------- amigas de corpo inteiro ----------
-function amigaCorpo(x, y, s, tipo, humor, inclinacao = 0) {
-  const roupa = tipo === 1 ? '#d9a93a' : '#4f7fa8', calca = tipo === 1 ? '#3b3046' : '#2b2a2f';
-  const yCab = y - 1150 * s;
+// o = {t, pose, virada, piscada, sobrancelha}; respira e balança o corpo inteiro junto
+function amigaCorpo(x, y, s, tipo, humor, inclinacao = 0, o = {}) {
+  const roupa = tipo === 1 ? '#d9a93a' : '#4f7fa8', calca = tipo === 1 ? '#3b3046' : '#2b2a2f', pele = tipo === 1 ? '#d39f7e' : '#e2b28e';
+  const t = o.t || 0, yCab = y - 1150 * s;
+  const bal = Math.sin(t * 0.75 + tipo * 2) * 0.012, resp = Math.sin(t * 1.6 + tipo) * 0.008;
+  K.sombra(x, y, s);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(bal); ctx.scale(1, 1 + resp); ctx.translate(-x, -y);
+  bracosCorpo(x, yCab, y, s, roupa, pele, o.pose || 'solta', false);
   tronco(x, yCab + 300 * s, y - 540 * s, s, roupa);
   pernas(x, y - 560 * s, y, s, calca, '#ece6dc');
-  P.amiga(ctx, x, yCab, s, { tipo, humor, inclinacao });
+  bracosCorpo(x, yCab, y, s, roupa, pele, o.pose || 'solta', true);
+  P.amiga(ctx, x, yCab, s, { tipo, humor, inclinacao, virada: o.virada, piscada: o.piscada, sobrancelha: o.sobrancelha });
+  ctx.restore();
 }
 
 // ---------- cenário comum: céu, varal de lâmpadas ----------
@@ -380,6 +453,9 @@ function ceu(cores, predios = '#2b1c35', janelas = 0.55) {
   for (let i = 0; i < 30; i++) {
     const x = -2200 + i * 170, h = 120 + ruido(i + 5) * 170;
     ctx.fillStyle = predios; ctx.fillRect(x, 560 - h, 150, h + 140);
+    if (ruido(i + 77) > 0.6) ctx.fillRect(x + 30, 560 - h - 34, 50, 34);
+    if (ruido(i + 33) > 0.7) ctx.fillRect(x + 110, 560 - h - 70, 4, 70);
+    if (ruido(i + 51) > 0.75) { ctx.fillRect(x + 10, 560 - h - 10, 130, 10); }
     if (janelas > 0) for (let j = 0; j < 4; j++) for (let k = 0; k < 2; k++) if (ruido(i * 9 + j * 3 + k) > 0.55) {
       ctx.fillStyle = `rgba(255,190,110,${janelas})`; ctx.fillRect(x + 28 + k * 62, 560 - h + 24 + j * 38, 30, 20);
     }
@@ -400,30 +476,54 @@ function varal(t, apagado = 0, f = 0, desloc = 0) {
     forma(() => elipse(x, y, 9, 12), b > 0.5 ? '#ffe3a6' : '#7a6a58', 2);
   }
 }
-// barraca de feira (cores sem vermelho: vermelho é só perigo)
-function barraca(x, y, w, l1, l2, itens, fechada = 0) {
+// barraca de feira (cores sem vermelho: vermelho é só perigo): toldo listrado, caixotes, plaquinhas de preço,
+// coisas penduradas, lâmpada, lona amarrada; fechada = lona descendo
+function barraca(x, y, w, l1, l2, itens, fechada = 0, sem = 1) {
   const h = 90;
+  // fundo da barraca (lona de trás)
+  ctx.fillStyle = '#2a2230'; ctx.fillRect(x + 6, y + h, w - 12, 210);
+  for (let i = 0; i < 5; i++) { ctx.fillStyle = 'rgba(255,255,255,0.04)'; ctx.fillRect(x + 20 + i * w / 5, y + h, 6, 210); }
+  forma(() => { ctx.rect(x + 6, y + h, 12, 300); ctx.rect(x + w - 18, y + h, 12, 300); }, '#3a2a2a', 3);
+  // toldo
   for (let i = 0; i < 6; i++) forma(() => {
     ctx.moveTo(x + i * w / 6, y); ctx.lineTo(x + (i + 1) * w / 6, y); ctx.lineTo(x + (i + 1) * w / 6, y + h);
     ctx.quadraticCurveTo(x + (i + 0.5) * w / 6, y + h + 26, x + i * w / 6, y + h); ctx.closePath();
   }, i % 2 ? l1 : l2, 4);
-  forma(() => { ctx.rect(x + 6, y + h, 12, 300); ctx.rect(x + w - 18, y + h, 12, 300); }, '#3a2a2a', 3);
+  forma(() => { ctx.moveTo(x, y + 30); ctx.lineTo(x + w, y + 30); }, null, 3, 'rgba(0,0,0,0.2)');
+  forma(() => retR(x - 12, y - 14, w + 24, 18, 6), '#3a2a2a', 3);
+  // lâmpada pendurada
+  forma(() => { ctx.moveTo(x + w * 0.7, y + h); ctx.lineTo(x + w * 0.7, y + h + 40); }, null, 2);
+  if (fechada < 0.5) brilho(x + w * 0.7, y + h + 50, 160, 'rgba(255,210,140,A)', 0.45);
+  forma(() => elipse(x + w * 0.7, y + h + 52, 10, 13), fechada < 0.5 ? '#ffe6b0' : '#6a6050', 2);
+  // coisas penduradas (sacolas de alho, réstias, cestos)
+  for (let i = 0; i < 3; i++) {
+    const hx = x + 40 + i * 60, l = 50 + ruido(i + sem) * 30;
+    forma(() => { ctx.moveTo(hx, y + h + 4); ctx.lineTo(hx, y + h + 20); }, null, 2);
+    if (i % 2) forma(() => { ctx.moveTo(hx - 18, y + h + 20); ctx.lineTo(hx + 18, y + h + 20); ctx.lineTo(hx + 12, y + h + 20 + l); ctx.lineTo(hx - 12, y + h + 20 + l); ctx.closePath(); }, '#c8a870', 3);
+    else for (let k = 0; k < 4; k++) forma(() => elipse(hx + (k % 2) * 8 - 4, y + h + 30 + k * 13, 10, 9), '#efe6d4', 2);
+  }
+  // balcão com toalha xadrez
   forma(() => retR(x - 10, y + h + 200, w + 20, 40, 6), '#7a4b37', 4);
-  forma(() => retR(x, y + h + 240, w, 90, 4), '#5c3729', 4);
+  forma(() => retR(x, y + h + 240, w, 90, 4), '#4f6f8e', 4);
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y + h + 240, w, 90); ctx.clip();
+  for (let i = 0; i < w; i += 30) { ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.fillRect(x + i, y + h + 240, 15, 90); }
+  for (let j = 0; j < 90; j += 30) { ctx.fillStyle = 'rgba(255,255,255,0.14)'; ctx.fillRect(x, y + h + 240 + j, w, 15); }
+  ctx.restore();
   if (fechada > 0) { // lona fechando a barraca
     forma(() => retR(x + 4, y + h + 10, w - 8, 230 * fechada, 6), '#4a4458', 4);
     for (let i = 1; i < 5; i++) forma(() => { ctx.moveTo(x + i * w / 5, y + h + 14); ctx.lineTo(x + i * w / 5, y + h + 230 * fechada); }, null, 2, '#2f2a3a');
-  } else itens.forEach((c, i) => forma(() => elipse(x + 30 + i * (w - 60) / Math.max(1, itens.length - 1), y + h + 186, 22, 18), c, 3));
+    forma(() => { ctx.moveTo(x + 10, y + h + 120 * fechada); ctx.lineTo(x + w - 10, y + h + 120 * fechada); }, null, 3, '#8a7a5a');
+    // caixotes empilhados vazios na frente
+    for (let i = 0; i < 2; i++) forma(() => ctx.rect(x + 20 + i * 70, y + h + 280 - i * 0, 60, 40), '#8a6a40', 3);
+  } else {
+    const n = Math.max(2, Math.floor(w / 130));
+    for (let i = 0; i < n; i++) K.caixote(x + 10 + i * (w - 20) / n, y + h + 168, (w - 20) / n - 10, sem * 7 + i, itens[i % itens.length] ? [itens[i % itens.length], K.tom(itens[i % itens.length], 0.8)] : undefined);
+    forma(() => retR(x + w - 110, y + h + 110, 90, 56, 4), '#e8dcc0', 3); // plaquinha de papelão
+    texto(ctx, 'R$ 5', x + w - 65, y + h + 138, 24, '#2a2020', 900);
+  }
 }
-
 // ---------- cartela e título ----------
 function titulo(k) {
-  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
-  const pisca = k < 0.9 ? (ruido(Math.floor(k * 20)) > 0.45 ? 1 : 0.15) : 1;
-  const a = entre(k, 0, 0.25) * pisca;
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.font = `900 150px ${FONTE}`; ctx.fillStyle = `rgba(232,225,214,${a})`;
-  ctx.fillText('ECOS DO ALÉM', W / 2, H / 2 - 30);
-  ctx.font = `600 46px ${FONTE}`; ctx.fillStyle = `rgba(214,58,80,${a * entre(k, 0.7, 1.1)})`;
-  ctx.fillText('Pedi pra ela me amar. Ela obedeceu.', W / 2, H / 2 + 90);
+  fundoMarca(k);
+  marcaEcos(k, W / 2, H / 2 - 30, 1, { subtitulo: 'Pedi pra ela me amar. Ela obedeceu.' });
 }
