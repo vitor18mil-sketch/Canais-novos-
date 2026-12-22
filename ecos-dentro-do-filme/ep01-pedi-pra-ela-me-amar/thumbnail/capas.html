@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Capas dos curtos Ep.01</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}#tela{display:none}</style></head><body>
+<canvas id="tela" width="1920" height="1080"></canvas>
+<canvas id="capa" width="1080" height="1920"></canvas>
+<script src="../../personagens/personagens.js"></script>
+<script src="../episodio/linha_do_tempo.js"></script>
+<script src="../episodio/motor.js"></script>
+<script src="../../cenario/cenario.js"></script>
+<script src="../../cenario/marca.js"></script>
+<script src="../episodio/cenas1.js"></script>
+<script src="../episodio/cenas2.js"></script>
+<script src="../episodio/cenas3.js"></script>
+<script>
+// Capas 9:16 dos 3 curtos (TikTok e Shorts). Cada cena é desenhada no quadro 16:9 do episódio e recortada para o vertical.
+// Área segura: texto entre y 260 e 1450 (o TikTok cobre a parte de baixo e a direita; o perfil corta em 3:4).
+const vc = document.getElementById('capa'), v = vc.getContext('2d'), VW = 1080, VH = 1920;
+function quadro(fn) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); cam({}); fn(); const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(cv, 0, 0); return c; }
+// põe o recorte (centro cx,cy, largura sw da fonte) ocupando a faixa [y0,y1] da capa
+function poe(src, cx, cy, sw, y0, y1) { const sh = sw * (y1 - y0) / VW; v.drawImage(src, cx - sw / 2, cy - sh / 2, sw, sh, 0, y0, VW, y1 - y0); }
+function letreiro(linhas, y) {
+  v.save(); v.textAlign = 'center'; v.textBaseline = 'alphabetic'; v.lineJoin = 'round';
+  for (let i = 0; i < linhas.length; i++) {
+    const [s, tam, cor] = linhas[i];
+    v.font = `900 ${tam}px ${FONTE}`; v.lineWidth = tam * 0.17; v.strokeStyle = '#000'; v.strokeText(s, VW / 2, y);
+    if (cor !== '#fff') { v.shadowColor = 'rgba(255,30,60,0.95)'; v.shadowBlur = 45; }
+    v.fillStyle = cor; v.fillText(s, VW / 2, y); v.shadowBlur = 0;
+    if (linhas[i + 1]) y += linhas[i + 1][1] * 1.08;
+  }
+  v.restore();
+}
+function faixa(y, h) { const g = v.createLinearGradient(0, y - h, 0, y + h); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.5, 'rgba(0,0,0,0.7)'); g.addColorStop(1, 'rgba(0,0,0,0)'); v.fillStyle = g; v.fillRect(0, y - h, VW, 2 * h); }
+function selo() { // logo e "PARTE n" em cima
+  const src = quadro(() => { fundoMarca(2); marcaEcos(2.0, 960, 560, 1); });
+  v.save(); v.globalCompositeOperation = 'screen'; v.drawImage(src, 960 - 560, 340, 1120, 420, 270, 70, 540, 202); v.restore();
+}
+function parte(n) {
+  v.save(); v.font = `900 54px ${FONTE}`; v.textAlign = 'center'; v.textBaseline = 'middle';
+  const w = v.measureText(`PARTE ${n}`).width + 60;
+  v.fillStyle = '#d6283c'; v.beginPath(); v.roundRect(VW / 2 - w / 2, 290, w, 84, 18); v.fill();
+  v.fillStyle = '#fff'; v.fillText(`PARTE ${n}`, VW / 2, 334); v.restore();
+}
+function olhosVermelhos(x, y, s) { ctx.save(); ctx.globalCompositeOperation = 'screen'; for (const lx of [-44, 44]) brilho(x + (12 + lx) * s, y + 8 * s, 30 * s, 'rgba(255,30,60,A)', 0.5); ctx.restore(); }
+const T = 446;
+const CAPA = {
+  1() { // ELE PEDIU AMOR: a Marina doce na feira, a mão dele com a pulseira vermelha
+    const cf = TL.cenas.find(c => c.nome === 'feira'); const fundo = quadro(() => CENA.feira(57, 57 - cf.ini, cf));
+    v.save(); v.filter = 'blur(12px) brightness(1.05)'; poe(fundo, 960, 540, 600, 0, VH); v.restore();
+    { const g = v.createLinearGradient(0, 1150, 0, VH); g.addColorStop(0, 'rgba(10,6,12,0)'); g.addColorStop(1, 'rgba(10,6,12,0.95)'); v.fillStyle = g; v.fillRect(0, 1150, VW, VH - 1150); }
+    const a = quadro(() => { ctx.clearRect(0, 0, W, H); marina(960, 470, 1.6, { t: 1.3, sorriso: 0.95, olhar: { x: 0, y: 0.05 } }); });
+    const b = document.createElement('canvas'); b.width = W; b.height = H; const bx = b.getContext('2d'); bx.drawImage(a, 0, 0);
+    // tira o preto de fundo do quadro da Marina (só ela por cima do fundo da feira)
+    const img = bx.getImageData(0, 0, W, H), d = img.data; for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] < 6) d[i + 3] = 0; bx.putImageData(img, 0, 0);
+    poe(b, 960, 360, 720, 280, VH + 120);
+    // a mão dele, de baixo, com a pulseira
+    v.save(); v.translate(250, 1540); v.rotate(0.3); v.scale(2.0, 2.0);
+    P.maoCaio(v, 0, 0, 1, { pose: 'aberta', lado: 1, t: 2 });
+    v.shadowColor = '#ff1e3c'; v.shadowBlur = 30; v.strokeStyle = '#d61f3a'; v.lineWidth = 12; v.lineCap = 'round';
+    v.beginPath(); v.moveTo(-50, 74); v.quadraticCurveTo(0, 86, 50, 74); v.stroke(); v.restore();
+    const g = v.createLinearGradient(0, 160, 0, 900); g.addColorStop(0, 'rgba(0,0,0,0.75)'); g.addColorStop(1, 'rgba(0,0,0,0)'); v.fillStyle = g; v.fillRect(0, 0, VW, 900);
+    selo(); parte(1);
+    letreiro([['ELE PEDIU', 140, '#fff'], ['AMOR', 220, '#ff2d4a']], 560);
+  },
+  2() { // NÃO PEÇA ERRADO: a senhora da feira
+    const a = quadro(() => { cam({ fx: 960, fy: 420, zf: 10, z: 6.6 }); feiraFundo(340, { noite: 1, fechando: 1, apagado: 0.5 }); senhoraNoite(340); acabamento(1, { vinheta: 0.6 }); });
+    poe(a, 960, 540, 600, 0, VH);
+    faixa(1330, 300);
+    selo(); parte(2);
+    letreiro([['NÃO PEÇA', 140, '#fff'], ['ERRADO', 180, '#ff2d4a']], 1260);
+  },
+  3() { // PORTA ou MÃE?: em cima a Marina na porta, embaixo o celular da mãe
+    const a = quadro(() => { camada(10, () => comZoom(960, 470, 1.25, () => corredor(T))); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(0, 0, W, H); marina(960, 470, 2.0, { t: T, modo: 'obediencia', luzDeBaixo: 1 }); olhosVermelhos(960, 470, 2.0); acabamento(T, { vinheta: 0.6 }); });
+    poe(a, 960, 470, 860, 0, 1040);
+    const b = quadro(() => { ctx.fillStyle = '#120c14'; ctx.fillRect(0, 0, W, H); brilho(960, 540, 600, 'rgba(120,160,255,A)', 0.18); aparelho(960, 560, 1.9, -0.08, telaChamadaEntrando('Mãe', T)); acabamento(T, { vinheta: 0.7 }); });
+    poe(b, 960, 560, 980, 1040, VH);
+    v.save(); v.shadowColor = '#ff1e3c'; v.shadowBlur = 40; v.strokeStyle = '#ff2d4a'; v.lineWidth = 14;
+    v.beginPath(); v.moveTo(0, 1060); v.lineTo(300, 1020); v.lineTo(520, 1075); v.lineTo(760, 1015); v.lineTo(VW, 1055); v.stroke(); v.restore();
+    selo(); parte(3);
+    letreiro([['PORTA', 210, '#ff2d4a'], ['OU MÃE?', 170, '#fff']], 1000);
+  },
+};
+window.capa = n => { v.setTransform(1, 0, 0, 1, 0, 0); v.fillStyle = '#000'; v.fillRect(0, 0, VW, VH); CAPA[n](); };
+</script></body></html>
