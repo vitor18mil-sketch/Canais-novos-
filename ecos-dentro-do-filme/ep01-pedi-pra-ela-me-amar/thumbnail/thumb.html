@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Thumbnail Ep.01</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="tela" width="1920" height="1080"></canvas>
+<script src="../../personagens/personagens.js"></script>
+<script src="../episodio/linha_do_tempo.js"></script>
+<script src="../episodio/motor.js"></script>
+<script src="../../cenario/cenario.js"></script>
+<script src="../../cenario/marca.js"></script>
+<script src="../episodio/cenas1.js"></script>
+<script src="../episodio/cenas2.js"></script>
+<script src="../episodio/cenas3.js"></script>
+<script>
+// Thumbnails do Ep.01 (3 versões para o "Testar e comparar" do YouTube). ?v=1 | 2 | 3
+// Regras do estudo: 1 rosto grande, no máximo 3 palavras, vermelho só no perigo, nada no canto de baixo à direita (duração).
+const T = 446.0;
+function letreiro(linhas, x, y, alinha = 'left') {
+  ctx.save(); ctx.textAlign = alinha; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
+  let yy = y;
+  for (const [s, tam, cor] of linhas) {
+    ctx.font = `900 ${tam}px ${FONTE}`;
+    ctx.lineWidth = tam * 0.16; ctx.strokeStyle = '#000'; ctx.strokeText(s, x, yy);
+    if (cor !== '#fff') { ctx.shadowColor = 'rgba(255,30,60,0.9)'; ctx.shadowBlur = 40; }
+    ctx.fillStyle = cor; ctx.fillText(s, x, yy); ctx.shadowBlur = 0;
+    yy += tam * 0.98;
+  }
+  ctx.restore();
+}
+function selo() { // logo pequeno no canto de cima (o de baixo à direita fica para a duração do vídeo)
+  ctx.save(); ctx.fillStyle = 'rgba(5,3,7,0.72)'; ctx.beginPath(); ctx.roundRect(36, 32, 330, 120, 22); ctx.fill(); ctx.restore();
+  marcaEcos(2.0, 200, 104, 0.36);
+}
+function olhosVermelhos(x, y, s) { // brilho vermelho em volta dos olhos (só na thumb); x,y = onde a Marina foi desenhada
+  ctx.save(); ctx.globalCompositeOperation = 'screen';
+  for (const lx of [-44, 44]) brilho(x + (12 + lx) * s, y + 8 * s, 30 * s, 'rgba(255,30,60,A)', 0.5);
+  ctx.restore();
+}
+const V = {
+  1() { // ELA OBEDECEU: Marina no modo obediência, corredor, celular "Mãe" tocando
+    cam({}); C.px = 0; C.py = 0;
+    camada(10, () => comZoom(960, 470, 1.25, () => corredor(T)));
+    ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(0, 0, W, H);
+    const g = ctx.createLinearGradient(0, 0, 1100, 0); g.addColorStop(0, 'rgba(0,0,0,0.75)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    marina(1330, 470, 2.55, { t: T, modo: 'obediencia', olhar: { x: -0.25, y: 0 }, luzDeBaixo: 1 });
+    olhosVermelhos(1330, 470, 2.55);
+    aparelho(360, 830, 1.25, -0.12, telaChamadaEntrando('Mãe', T));
+    acabamento(T, { vinheta: 0.6 });
+    letreiro([['ELA', 190, '#fff'], ['OBEDECEU', 168, '#ff2d4a']], 70, 330);
+    selo();
+  },
+  2() { // ANTES x DEPOIS: a Marina doce (parque) rachando para a Marina que obedece (corredor)
+    cam({});
+    ctx.save(); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(1010, 0); ctx.lineTo(930, 360); ctx.lineTo(1000, 560); ctx.lineTo(900, 800); ctx.lineTo(960, 1080); ctx.lineTo(0, 1080); ctx.closePath(); ctx.clip();
+    camada(12, () => { ctx.fillStyle = gradV(0, H, ['#9fd0ee', '#cfe8c0']); ctx.fillRect(0, 0, W, H); K.arvore(300, 900, 1.6, { t: 0 }); K.arvore(800, 860, 1.2, { t: 0, flores: true }); K.grama(0, W, 900, 60, {}); });
+    marina(520, 500, 2.2, { t: 1.2, sorriso: 0.95, olhar: { x: 0.2, y: 0 } });
+    ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.moveTo(1010, 0); ctx.lineTo(W, 0); ctx.lineTo(W, H); ctx.lineTo(960, 1080); ctx.lineTo(900, 800); ctx.lineTo(1000, 560); ctx.lineTo(930, 360); ctx.closePath(); ctx.clip();
+    camada(10, () => comZoom(960, 470, 1.25, () => corredor(T)));
+    ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.fillRect(0, 0, W, H);
+    marina(1420, 500, 2.2, { t: T, modo: 'obediencia', olhar: { x: -0.2, y: 0 }, luzDeBaixo: 1 });
+    olhosVermelhos(1420, 500, 2.2);
+    ctx.restore();
+    // a rachadura vermelha
+    ctx.save(); ctx.shadowColor = '#ff1e3c'; ctx.shadowBlur = 40; ctx.strokeStyle = '#ff2d4a'; ctx.lineWidth = 16; ctx.lineJoin = 'miter';
+    ctx.beginPath(); ctx.moveTo(1010, 0); ctx.lineTo(930, 360); ctx.lineTo(1000, 560); ctx.lineTo(900, 800); ctx.lineTo(960, 1080); ctx.stroke(); ctx.restore();
+    acabamento(T, { vinheta: 0.5 });
+    letreiro([['PEDI AMOR...', 130, '#fff']], 50, 1030);
+    selo();
+  },
+  3() { // NÃO ABRA: a mão com a chave, a porta 707, ela atrás
+    cam({});
+    camada(8, () => comZoom(960, 470, 1.1, () => corredor(T)));
+    ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(0, 0, W, H);
+    marina(1250, 520, 2.0, { t: T, modo: 'obediencia', olhar: { x: -0.4, y: 0.1 }, luzDeBaixo: 1, virada: -0.2 });
+    olhosVermelhos(1250, 520, 2.0);
+    maoChave(420, 1150, 3.0, T, 0);
+    aparelho(1700, 820, 0.9, 0.15, telaChamadaEntrando('Mãe', T));
+    acabamento(T, { vinheta: 0.65 });
+    letreiro([['NÃO', 200, '#fff'], ['ABRA', 200, '#ff2d4a']], 60, 400);
+    selo();
+  },
+};
+window.desenha = v => { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1; V[v](); };
+</script></body></html>
