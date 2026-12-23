@@ -46,6 +46,8 @@ function camada(desenha, o = {}) { // o.blur, o.alfa, o.modo, o.volume(): pinta 
   g.drawImage(c, 0, 0); g.restore();
 }
 
+// fundo parado pintado uma vez só (economiza tempo de gravação); área maior que a tela para a câmera andar
+const fixos = {}; function fixo(id, desenha) { let c = fixos[id]; if (!c) { c = fixos[id] = novoCv(2600, 1560); const pai = g, n = nivel; g = c.getContext('2d'); g.translate(340, 240); const guarda = g.getTransform(); desenha(); g = pai; } g.drawImage(c, -340, -240); }
 // ---------- câmera com profundidade (parallax) ----------
 const C = { x: 0, y: 0, z: 1, r: 0 };
 function camera(t, o = {}) { const v = o.vida ?? 1; C.z = o.z ?? 1; C.x = (o.x ?? 0) + v * (Math.sin(t * 1.15) * 4 + onda(t * 0.7, 3) * 5); C.y = (o.y ?? 0) + v * (Math.sin(t * 2.1) * 5 + onda(t * 0.6, 8) * 4); C.r = (o.r ?? 0) + v * onda(t * 0.4, 5) * 0.003; }
