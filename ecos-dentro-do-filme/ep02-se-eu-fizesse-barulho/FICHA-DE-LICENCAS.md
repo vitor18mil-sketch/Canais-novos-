@@ -64,13 +64,13 @@ Nenhum efeito foi sintetizado por código. Alguns trechos foram filtrados, desac
 - A Lia não tem fala. Respiração, tosse e choro são gravações reais da tabela acima.
 
 ## Fonte
-- Inter (Rasmus Andersson), licença SIL Open Font License 1.1. Uso comercial livre.
+- Archivo (Omnibus-Type), licença SIL Open Font License 1.1, cópia em `arte/fontes/`. Uso comercial livre. É a única família usada em capas, legendas e telas finais; a letra do caderno é desenhada traço a traço.
 - A letra do caderno foi desenhada para o episódio (não é uma fonte).
 - Números do relógio: DejaVu Serif, licença livre Bitstream Vera/DejaVu.
 
 ## Imagem
 - Todos os personagens, cenários, thumbs e capas foram desenhados em código para este episódio. Não há foto, banco de imagens nem imagem gerada por IA.
-- O logo é o do próprio canal.
+- As capas e as thumbs não usam logo nem selo.
 - As imagens de referência não entraram no vídeo e não estão neste repositório.
 
 ## Música

@@ -3,7 +3,7 @@
 ## Ordem
 | Quando (Brasília) | O quê |
 |---|---|
-| Quarta 23/12, à noite | Curto 1 (gancho) no YouTube Shorts e no TikTok |
+| Quarta 23/12 à noite ou quinta 24/12, 19h (só depois do ok do Vitor) | Curto 1 (gancho) no YouTube Shorts e no TikTok |
 | **Sexta 25/12, 19h** | **Episódio completo no YouTube** |
 | Domingo 27/12, 19h | Curto 3 (escolha) |
 | Semana seguinte, 19h | Curto 2 (regras) |
