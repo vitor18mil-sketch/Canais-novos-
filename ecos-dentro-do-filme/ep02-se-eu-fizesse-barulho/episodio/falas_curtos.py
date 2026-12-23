@@ -2,7 +2,7 @@
 import os, requests
 from concurrent.futures import ThreadPoolExecutor
 V='fn8qxNxoskIDtmUvpbOw'
-F={'s1_fim':'[whispers] Episódio completo no canal. [pause] Você soltaria a água... ou ficaria em silêncio?','s2_a':'[whispers] Como sobreviver onde o som mata.','s2_r1':'[whispers] Regra um. [pause] Descalço... e só onde tem areia.','s2_r2':'[whispers] Regra dois. [pause] O segundo barulho é o que te mata. [pause] O primeiro só chama atenção.','s2_r3':'[whispers] Regra três. [pause] Água corrente apaga você.','s2_fim':'[whispers] Você aguentaria duzentos e quatorze dias sem falar? [pause] Sim... ou não?','s3_fim':'[whispers] Água... ou silêncio?'}
+F={'s1_ir':'[whispers] Episódio completo no canal. [pause] Você iria buscar a bombinha... ou ficaria com ela?','s2_a':'[whispers] Como sobreviver onde o som mata.','s2_r1':'[whispers] Regra um. [pause] Descalço... e só onde tem areia.','s2_r2':'[whispers] Regra dois. [pause] O segundo barulho é o que te mata. [pause] O primeiro só chama atenção.','s2_r3':'[whispers] Regra três. [pause] Água corrente apaga você.','s2_fim':'[whispers] Você aguentaria duzentos e quatorze dias sem falar? [pause] Sim... ou não?','s3_fim':'[whispers] Água... ou silêncio?'}
 def tts(a):
     n,t,k=a; o=f'episodio/vozes/{n}_{k}.mp3'
     if os.path.exists(o): return n

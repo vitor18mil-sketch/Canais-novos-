@@ -30,8 +30,8 @@ História original do ECOS DO ALÉM, inspirada no universo de Um Lugar Silencios
 
 ## Curto 1 — gancho
 **YouTube, título:** Se eu tirasse a mão da boca dela, a gente morria. #shorts
-**Legenda (YouTube e TikTok):** 214 dias sem fazer barulho. ÁGUA ou SILÊNCIO: o que você faria? Episódio completo sexta, 19h, no canal ECOS DO ALÉM. #terror #historiadeterror #animacao #pov #ecosdoalem
-**Comentário fixado:** O episódio completo sai sexta, 19h, no YouTube: ECOS DO ALÉM. Você soltaria a água ou ficaria em silêncio?
+**Legenda (YouTube e TikTok):** 214 dias sem fazer barulho. A bombinha ficou na cozinha. Você iria buscar ou ficaria com ela? Comenta IR ou FICAR. Episódio completo sexta, 19h, no canal ECOS DO ALÉM. #terror #historiadeterror #animacao #pov #ecosdoalem
+**Comentário fixado:** O episódio completo sai sexta, 19h, no YouTube: ECOS DO ALÉM. Você iria buscar a bombinha ou ficaria com ela? IR ou FICAR?
 (Depois de sexta, trocar por: "O episódio completo já está no YouTube: ECOS DO ALÉM.")
 
 ## Curto 2 — regras
