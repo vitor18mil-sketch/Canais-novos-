@@ -9,7 +9,7 @@ const LINHA2 = [
   [74, t => degrauPe(t, t - 74, { fx: 980 })],
   [79.6, t => { const u = t - 79.6; escada(t, 5.2 + passo(u, 1.4), { p: 0.24 }); }],
   [86.6, t => { const u = t - 86.6; poraoAberto(t, { z: 1.5 + u * 0.03, x: 270, y: -40, olhar: u < 1.7 ? [-0.3, 0.3] : [0.1, -1], ela: { x: 2 } }); plano(1.05, () => { for (let i = 0; i < 40; i++) { const v = u - 1.75 - rnd(i) * 1.1; if (v < 0) continue; g.fillStyle = `rgba(226,206,170,${0.75 * Math.exp(-v * 0.7)})`; g.beginPath(); g.arc(620 + rnd(i + 5) * 230 + Math.sin(v * 3 + i) * 8, 130 + v * 210 + rnd(i + 9) * 60, 1.5 + rnd(i + 2) * 3, 0, 7); g.fill(); } }); final(t, { vinheta: 0.82 }); }], // a tábua range em cima; embaixo, Lia olha pro teto,
-  [91.6, t => { const u = t - 91.6; escada(t, 10.2 + passo(Math.min(u, 4.1), 1.35), { p: lerp(0.2, 0.1, entre(u, 1, 4)), abre: entre(u, 4.6, 6.2), preto: entre(u, 6.6, 7) }); }],
+  [91.6, t => { const u = t - 91.6; escada(t, 10.2 + passo(Math.min(u, 4.1), 1.35), { p: lerp(0.2, 0.1, entre(u, 1, 4)), abre: entre(u, 4.6, 6.6), preto: entre(u, 5.5, 6.2) }); }],
   [98.8, t => { const u = t - 98.8; corredor(t, 0.1 + passo(u, 1.3) * 0.44, { preto: 1 - entre(u, 0, 0.5), u, T: [3.2, 5.6, 7] }); }],
   [107, t => portaClose(t, t - 107)],
   [111.8, t => relogioClose(t, t - 111.8, [0.7, 1.9, 3.1, 4.3, 5.5, 6.7])],

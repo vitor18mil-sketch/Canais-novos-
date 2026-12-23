@@ -14,7 +14,7 @@ const LINHA3 = [
   [271.2, t => { const u = t - 271.2; quintal(t, { z: 1.0 + u * 0.01, janela: janelaMoldura, frente: false, preto: 1 - entre(u, 0, 0.6), y: -10 }); }],
   [277.2, t => { const u = t - 277.2; quintal(t, { z: 1.9 + u * 0.03, x: -640, y: 40, janela: null }); }],
   [283, t => { const u = t - 283; quintal(t, { z: 1.85 + u * 0.03, x: 640, y: 10, janela: null }); }],
-  [288.2, t => { const u = t - 288.2; quintal(t, { z: 1.0 - u * 0.004, janela() { janelaMoldura(); const k = entre(u, 0.6, 2.2); camada(() => mao(1330 - k * 60, lerp(1300, 900, k), 1.9, -0.35, { pose: misturaPose('aberta', 'relaxada', 0.2 + 0.2 * Math.sin(u)), t, tremor: 0.9 }), { sombra: { dx: 14, dy: 20, b: 14, a: 0.5 } }); com(() => { g.globalCompositeOperation = 'multiply'; }); }, frente: false, preto: entre(u, 5.3, 5.8) }); }],
+  [288.2, t => { const u = t - 288.2; quintal(t, { z: 1.0 - u * 0.004, janela() { janelaMoldura(); const k = entre(u, 0.6, 2.2); camada(() => mao(1330 - k * 60, lerp(1300, 900, k), 1.9, -0.35, { pose: misturaPose('aberta', 'relaxada', 0.2 + 0.2 * Math.sin(u)), t, tremor: 0.9 }), { volume: NOITE, sombra: { dx: 14, dy: 20, b: 14, a: 0.5 } }); }, frente: false, preto: entre(u, 5.3, 5.8) }); }],
   // cena 10
   [294.2, t => rasteja(t, t - 294.2, { preto: 1 - entre(t, 294.2, 294.8) })],
   [301.4, t => tiraFolha(t, t - 301.4)],
@@ -29,6 +29,6 @@ const LINHA3 = [
   [352, t => alavanca(t, t - 352, { maos: false })],
   [355.6, t => prendeSino(t, t - 355.6)],
   [361.8, t => { const u = t - 361.8; quintal(t, { z: 1.35 + u * 0.02, x: -140, y: 40, casa: 1080, cs: 1.0, moinho: false, celeiro: false, bx: 560, trilha: false, ela: { ...PS(u, 1.2, 6, 5, 250, 700), s: 0.72, cab: 0.3 } }); }],
-  [368.4, t => { const u = t - 368.4; moinhoPerto(t, u, { z: 1.5, x: lerp(-260, -420, entre(u, 0, 5)), y: 130, sino: 1 }); }],
+  [368.4, t => { const u = t - 368.4; moinhoPerto(t, u, { z: 1.34, x: lerp(0, -600, entre(u, 0.4, 4.4)), y: lerp(-20, 260, entre(u, 0.4, 4.4)), sino: 1 }); }],
   [373.6, t => { const u = t - 373.6; quintal(t, { z: 2.1 + u * 0.03, x: -60, y: -60, casa: 1080, cs: 1.0, moinho: false, celeiro: false, bx: 560, trilha: false, ela: { ...PS(u, 0.6, 4, 3, 640, 860), s: 0.72, cab: lerp(0.3, 0, entre(u, 3, 4)) } }); }],
 ];
