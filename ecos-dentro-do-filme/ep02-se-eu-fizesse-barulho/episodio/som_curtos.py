@@ -4,14 +4,18 @@ SR=48000; O=sys.argv[1]; M=np.fromfile(O+'/ep_mix.f32','f4').reshape(-1,2); Z=np
 V='highpass=f=75,acompressor=threshold=-26dB:ratio=3:attack=8:release=140:makeup=4'
 def fala(n):
     x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'episodio/vozes/{n}.mp3','-af',V,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,'f4').copy(); w=int(.4*SR); e=np.sort([np.sqrt((x[i:i+w]**2).mean()) for i in range(0,len(x)-w,w//2)]); return np.clip(x/e[int(len(e)*.8)]*10**(-15/20),-.75,.75)
-C={1:([(0,8.5),(9.9,20.95),(21.4,27.8),(28.4,35.4),(35.4,60.6),(18.9,20.9)],True,[('s1_fim_1','fim',-4.2)]),
+C={1:([(0,8.5),(9.9,20.95),(21.4,27.8),(28.4,35.4),(35.4,60.6),(18.9,20.9)],True,[('s1_fim_1','fim',-4.05)]),
  2:([(426.8,431.4),(52.2,55.2),(74,79.4),(212.4,216.9),(141.2,145.2),(145.6,149.6),(149.9,154.6),(156,162.4),(396.6,402.8),(403,407),(439.6,444),(449.4,454.6),(22.4,28.4),(429.4,431.4)],False,[('s2_a_2',.6,0),('s2_r1_1',9.0,0),('s2_r2_2',28.2,0),('s2_r3_1',47.6,0),('s2_fim_1',57.2,0)]),
  3:([(346.4,349.8),(361.8,380.9),(390.4,403),(411.6,414.9),(18.9,20.9)],True,[('s3_fim_1','fim',-1.2)])}
+def antes(Z,a,b,d):   # adianta uma fala inteira (só no curto) para a próxima não entrar por cima
+    Y=Z.copy(); i,j,k=int(a*SR),int(b*SR),int(d*SR); Y[i-k:j]=0; Y[i-k:j-k]=Z[i:j]; return Y
+Z1=antes(Z,44.5,57.7,1.35)
 for n,(P,comvoz,F) in C.items():
+    Zn=Z1 if n==1 else Z
     S=[]
     for p in P:
         if isinstance(p,tuple):
-            a,b=int(p[0]*SR),int(p[1]*SR); x=(M[a:b]+(Z[a:b] if comvoz else 0)).copy(); 
+            a,b=int(p[0]*SR),int(p[1]*SR); x=(M[a:b]+(Zn[a:b] if comvoz and p is not P[-1] else 0)).copy(); 
             if n==2: x=np.tanh(x*1.0)*(.55 if p[0]>390 and p[0]<450 else 1)
             f=int(.012*SR); r=np.linspace(0,1,f)[:,None]; x[:f]*=r; x[-f:]*=r[::-1]
         else: x=np.zeros((int(p*SR),2),'f4')
