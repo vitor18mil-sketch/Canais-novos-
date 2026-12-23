@@ -21,9 +21,9 @@ const LINHA2 = [
   [140.6, t => { const u = t - 140.6; cozinha(t, { z: 1.32 + passo(u, 1.3) * 0.05, x: -330, y: -40 + Math.abs(Math.sin(u * 2.4)) * 10, c: { bal: 1 } }); }],
   [145.4, t => chaoColher(t, t - 145.4)],
   [149.6, t => pegaColher(t, t - 149.6)],
-  [156, t => { const u = t - 156, k = clamp(u / 2.4, 0, 1), p = (k * 4 % 1) * 1.5, q = k < 1 ? { x: lerp(-0.2, 0.42, (Math.floor(k * 4) + suave(p)) / 4), passo: Math.floor(k * 4) * 3.14 + suave(p) * 3.14 } : umPasso(u, 5, 7.6, 0.42, 0.52); janelaCozClose(t, { ...q, cab: entre(u, 3.4, 4.4), bal: 0.8, s: 1.02 }, { bomb: true, z: 1.03 + u * 0.01 }); }],
+  [156, t => { const u = t - 156, k = clamp(u / 2.4, 0, 1), q = k < 1 ? passos(u, 0, 2.4, 4, -0.2, 0.42) : umPasso(u, 5, 7.6, 0.42, 0.52); janelaCozClose(t, { ...q, cab: entre(u, 3.4, 4.4), bal: 0.8, s: 1.02 }, { bomb: true, z: 1.03 + u * 0.01 }); }],
   [164.4, t => { const u = t - 164.4; pegaColher(t, 3 + u); }],
-  [170.4, t => { const u = t - 170.4; janelaCozClose(t, { x: 0.42 + (u > 2 ? Math.floor((u - 2) / 0.6) * 0.24 : 0), passo: u > 2 ? Math.floor((u - 2) / 0.6) * 1.57 : null, cab: 0.6, bal: 0.9, s: 1.02 }, { bomb: true, z: 1.1 + u * 0.015, x: -80 }); }],
+  [170.4, t => { const u = t - 170.4; janelaCozClose(t, { ...passos(u, 2, 5.2, 5, 0.42, 1.38), cab: 0.6, bal: 0.9, s: 1.02 }, { bomb: true, z: 1.1 + u * 0.015, x: -80 }); }],
   // cena 7
   [175.8, t => mesaBomb(t, t - 175.8)],
   [181, t => { const u = t - 181, vir = 0; cozinha(t, { z: 1.28, x: -160 + vir * 760, y: -30 + vir * -130, r: vir * -0.03, frente: false, bomb: false, c: { bal: lerp(1, 0.15, entre(u, 4.5, 5.5)) } }); }],

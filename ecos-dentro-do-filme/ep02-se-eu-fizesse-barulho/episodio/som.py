@@ -67,7 +67,7 @@ for i,t in enumerate([31.7,32.4]): passoEla(t,-14,-.2+i*.4,i)
 poe(ler('respira',1.0,3.3,TREM),36.0,-25,0.05,fi=.2,fo=.3); poe(ler('roupa',0,2.0),40.6,-27,.1,fi=.1,fo=.3); poe(ler('roupa',2,1.8),43.0,-29,.1,fi=.1,fo=.3)
 tabua(45.9,-27,3); tabua(47.4,-29,5)
 tique(52.9,-13,'highpass=f=250,lowpass=f=2600',.2); clique(53.05,-15,B,-.1,2)
-for i in range(5): passoEla(57.3+i*.7,-13-i*2.4,-.2-i*.13,i,LONGE)
+for i in range(4): passoEla(58.08+i*.8,-13-i*2.4,-.2-i*.13,i,LONGE)
 # ---------- CENA 4: só madeira e respiração ----------
 for i,t in enumerate([61.75,63.1,64.45,65.8,67.15]): tabua(t,-21+[0,-3,1,-2,-4][i],i,.7+.12*(i%3),(-1)**i*.12)
 def ar(t,p=-31,k=0): poe(ler('respira',[1.0,3.0][k%2],1.9,'highpass=f=250,lowpass=f=3800'),t,p,0,fi=.5,fo=.6)
@@ -92,10 +92,12 @@ for i in range(13):                                       # gira: bate cada vez 
     t=147.75+3.2*(1-(1-i/13)**1.35); poe(ler('colher2',[3.1,7.0,9.2,11.6,14.0,16.3][i%6],.26,C1+',asetrate=44100*%.2f,aresample=48000'%(1.05+.02*(i%4))),t,-17-i*.35,.15+.02*i,fo=.18)
 poe(ler('roupa',.5,.3,'lowpass=f=900'),151.44,-20,.1,fi=.01,fo=.15)
 # passos lentos novos: um só, no instante em que o pé assenta
-for t,p,x,af in [(24.45,-19,-.5,LONGE),(50.0,-17,-.3,LONGE),(56.05,-14,-.1,LONGE),(162.9,-13,0,LONGE),(389.2,-13,-.2,LONGE),(424.9,-14,-.5,LONGE)]: passoEla(t,p,x,1,af)
+for a,b,p,x in [(22.5,24.9,-19,-.5),(48.4,50.6,-17,-.3),(54.3,56.7,-14,-.1),(161,163.6,-13,0),(387.7,389.9,-13,-.2),(413.6,415.6,-15,-.4),(424,426,-14,-.5),(433.1,434.2,-16,-.5),(435,436.1,-14,-.4)]:   # um passo = dois apoios: o pé que avança e o que junta
+    for q in (.425,.925): passoEla(a+(b-a)*q,p-(q<.5)*2,x,int(q>.5),LONGE)
+poe(ler('roupa',.3,.35),422.8,-20,.05,fi=.01,fo=.15)
 for i in range(4): passoEla(156.6+i*.6,-13+i*1.6,-.6+i*.18,i)
 clique(161.2,-5,B,-.05,0)
-for i in range(3): passoEla(172.4+i*.6,-13-i*2.5,.1+i*.2,i)
+for i in range(4): passoEla(172.94+i*.64,-13-i*2.5,.1+i*.2,i)
 # ---------- CENA 7 ----------
 cama(N,176,186.2,-50,de=3,fi=.5,fo=.4); poe(ler('caderno',0,.35,'highpass=f=400'),178.5,-27,.05,fo=.1); poe(ler('respira',3.0,2.4,'lowpass=f=3500'),181.4,-22,0,fi=.3,fo=.7)
 poe(ler('tosse',4.1,.75,PORAO),184.1,-3,0.05,fo=.3)

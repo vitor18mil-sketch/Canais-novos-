@@ -4,7 +4,7 @@ const T1 = 14.05, T2 = 17.75; const tosse = t => Math.max(0, ...[12.08, 13.66].m
 function onde(t) { if (t >= 21.4) return { ...umPasso(t, 22.5, 24.9, 0.41, 0.47), m: 0.6, cab: 1, agacha: 0.1 }; // ELA na basculante: pernas e mãos passam, param; o corpo se abaixa e a cabeça entra pendurada
   if (t < 1.7) return { x: null, m: 1 };
   const k = clamp((t - 1.9) / 2.6, 0, 1), para = k >= 1, kk = para ? 1 : t < 1.9 ? 0 : (Math.floor(k * 4) + suave((k * 4 % 1) * 1.5)) / 4;
-  return { x: lerp(-0.25, 0.47, kk), passo: para ? null : kk * 4 * Math.PI, cab: entre(t, 5.6, 7.4), agacha: 0.1 * entre(t, 5, 6), m: 1 - 0.42 * Math.min(1, kk * 1.2) };
+  return { ...passos(t, 1.9, 4.5, 4, -0.25, 0.47), cab: entre(t, 5.6, 7.4), agacha: 0.1 * entre(t, 5, 6), m: 1 - 0.42 * Math.min(1, kk * 1.2) };
 }
 const PASSOS = [1.3, 2.33, 2.98, 3.63, 4.28, 5, 5.3, 5.95], susto = t => PASSOS.reduce((s, a) => s + (t > a && t < a + 0.6 ? Math.min(1, (t - a) * 18) * Math.exp(-(t - a) * 6.5) : 0), 0); // ela se encolhe a cada passo lá fora
 function closeLia(t, o = {}) { const su = susto(t), de = onda(t * 0.55, 2); const c = onde(t), z = o.z, tz = o.tosse || 0; camera(t, { z, x: o.x || 0, y: (o.y || 0) + tz * 7, vida: 1 });
