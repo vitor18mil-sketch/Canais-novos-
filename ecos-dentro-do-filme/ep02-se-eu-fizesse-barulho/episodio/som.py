@@ -96,7 +96,7 @@ clique(161.2,-5,B,-.05,0)
 for i in range(3): passoEla(172.4+i*.6,-13-i*2.5,.1+i*.2,i)
 # ---------- CENA 7 ----------
 cama(N,176,186.2,-50,de=3,fi=.5,fo=.4); poe(ler('caderno',0,.35,'highpass=f=400'),178.5,-27,.05,fo=.1); poe(ler('respira',3.0,2.4,'lowpass=f=3500'),181.4,-22,0,fi=.3,fo=.7)
-poe(ler('tosse',4.1,.75,PORAO),184.1,-9,0.05,fo=.3)
+poe(ler('tosse',4.1,.75,PORAO),184.1,-3,0.05,fo=.3)
 for i in range(4): passoEla(188.7+i*.4,-9+i*1.4,-.5+i*.17,i)
 clique(191.6,-13,B,0,2); clique(192.1,-12,B,0,3); poe(ler(E,5.15,.4,B),193.4,-7,0,fo=.1); poe(ler('bafo',4.4,2.2,B),194.0,-13,0,fi=.2,fo=.5); poe(ler('bafo',4.0,1.7,B),196.1,-11,0,fi=.2,fo=.004,fim=197.8)
 poe(ler('respiramedo',0,3.5),197.95,-13,0,fi=.02,fo=.2,fim=201.3); poe(ler('respiramedo',3.5,8,'lowpass=f=700,highpass=f=100'),201.3,-19,0,fi=.15,fo=.8,fim=208.9)
@@ -139,9 +139,9 @@ poe(ler('comporta',45.7,1.3),395.7,-15,0,fi=.05,fo=.2); poe(ler('comporta',47.2,
 def curva(n,t0,t1,niveis,af='anull',de=0,trecho=20,pan=0):          # cama com volume que muda no tempo
     if arq(n) is None: return
     global mix; g=mix; mix=np.zeros_like(g); cama(n,t0,t1,0,af,de,trecho,.02,.02,pan); T=np.arange(int(t0*SR),int(t1*SR))/SR; mix[int(t0*SR):int(t1*SR)]*=(10**(np.interp(T,[a for a,_ in niveis],[b for _,b in niveis])/20))[:,None].astype('f4'); g+=mix; mix=g
-curva('agua_forte',399.5,478,[(399.5,-50),(400.4,-27),(402,-19),(411.8,-18.5),(412,-22),(413.8,-22),(414.2,-18.5),(420.4,-21),(437.4,-20),(437.5,-60),(439.4,-60),(439.5,-20),(449,-19),(461,-24),(463.6,-26),(471.6,-26),(474,-44),(478,-60)],'highpass=f=60,lowpass=f=9000',de=10,trecho=34)
-curva('roda2',401.5,476,[(401.5,-50),(403,-23),(411.8,-23),(412,-27),(413.8,-27),(414.2,-23),(420,-26),(437.4,-27),(437.5,-60),(439.4,-60),(439.5,-29),(461,-32),(474,-44),(476,-60)],'highpass=f=80',de=2,trecho=30,pan=.15)
-curva('sino',400.7,470,[(400.7,-26),(402,-20),(408,-17),(411.8,-17),(412,-24),(413.8,-24),(414.2,-18),(420,-24),(437.4,-25),(437.5,-60),(439.4,-60),(439.5,-28),(449,-31),(461,-36),(470,-50)],'highpass=f=250',de=.0,trecho=4.9,pan=.25)
+curva('agua_forte',399.5,478,[(399.5,-50),(400.4,-27),(402,-19),(411.8,-18.5),(412,-25),(414,-25),(414.2,-18.5),(420.4,-21),(437.4,-20),(437.5,-60),(439.4,-60),(439.5,-20),(449,-19),(461,-24),(463.6,-26),(471.6,-26),(474,-44),(478,-60)],'highpass=f=60,lowpass=f=9000',de=10,trecho=34)
+curva('roda2',401.5,476,[(401.5,-50),(403,-23),(411.8,-23),(412,-30),(414,-30),(414.2,-23),(420,-26),(437.4,-27),(437.5,-60),(439.4,-60),(439.5,-29),(461,-32),(474,-44),(476,-60)],'highpass=f=80',de=2,trecho=30,pan=.15)
+curva('sino',400.7,470,[(400.7,-26),(402,-20),(408,-17),(411.8,-17),(412,-28),(414,-28),(414.2,-18),(420,-24),(437.4,-25),(437.5,-60),(439.4,-60),(439.5,-28),(449,-31),(461,-36),(470,-50)],'highpass=f=250',de=.0,trecho=4.9,pan=.25)
 x=ler('episodio/vozes/c12_5.mp3',af='highpass=f=110,acompressor=threshold=-24dB:ratio=4:attack=4:release=120:makeup=6,aecho=0.9:0.35:180|340:0.22|0.12'); poe(x,411.95,-1.0,em=voz,fo=.2)
 # ---------- CENA 13 ----------
 poe(ler('madeira',0,.9,FORA),420.6,-17,.05,fo=.3)
@@ -166,7 +166,8 @@ for i,t in enumerate([502.4,503.4,504.3,505.3,506.2]): poe(ler(L,[0.1,2.4,0.4,2.
 poe(ler('sino_longe',6.2,5.2,'lowpass=f=1100,highpass=f=150,aecho=0.8:0.6:220|410|690:0.35|0.25|0.15'),523.2,-25,0,fi=.01,fo=3.5)
 # a voz abre espaço: tudo abaixa um pouco enquanto ele fala
 e=np.abs(voz).max(1); h=int(.05*SR); e=e[:len(e)//h*h].reshape(-1,h).max(1); at=(e>.02).astype('f4'); k=np.ones(9)/9; at=np.convolve(np.minimum(1,np.convolve(at,np.ones(11),'same')),k,'same'); du=np.interp(np.arange(len(mix)),np.arange(len(at))*h,at); mix*=(10**(-3.0*du/20))[:,None].astype('f4')
-mix[int(509.4*SR):int(511*SR)]=0; mix[int(197.8*SR):int(197.94*SR)]=0; mix[int(20.95*SR):int(21.4*SR)]=0; mix[int(122.3*SR):int(127.6*SR)]=0; mix[int(519.7*SR):int(521.6*SR)]=0
+cama(N,120.2,134.6,-62,de=9,fi=.05,fo=.3)
+mix[int(509.4*SR):int(511*SR)]=0; mix[int(197.8*SR):int(197.94*SR)]=0; mix[int(20.95*SR):int(21.4*SR)]=0; mix[int(122.9*SR):int(127.0*SR)]=0; mix[int(519.7*SR):int(521.6*SR)]=0
 mix.tofile(OUT+'/ep_mix.f32'); voz.tofile(OUT+'/ep_voz.f32'); (mix+voz).astype('f4').tofile(OUT+'/ep.f32'); print('faltam',sorted(faltam))
 base=['ffmpeg','-hide_banner','-y','-f','f32le','-ar','48000','-ac','2','-i',OUT+'/ep.f32']; g=0
 for _ in range(3):
