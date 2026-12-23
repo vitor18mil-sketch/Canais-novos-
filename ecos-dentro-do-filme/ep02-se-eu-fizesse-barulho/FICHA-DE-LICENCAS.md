@@ -68,18 +68,13 @@ Nenhum efeito foi sintetizado por código. Alguns trechos foram filtrados, desac
 - A letra do caderno foi desenhada para o episódio (não é uma fonte).
 - Números do relógio: DejaVu Serif, licença livre Bitstream Vera/DejaVu.
 
-## Imagem
-- Todos os personagens, cenários, thumbs e capas foram desenhados em código para este episódio. Não há foto, banco de imagens nem imagem gerada por IA.
-- As capas e as thumbs não usam logo nem selo.
-- As imagens de referência não entraram no vídeo e não estão neste repositório.
-
 ## Música
-- Não há música. Só um som grave contínuo (drone) da tabela acima.
+- Não há música. O som grave de fundo é a gravação "Soft Tonal Wind_01", da tabela acima.
 
 ## Imagem
-- Personagens, cenários, criatura e capas: desenhados em código para este episódio. Nenhuma imagem, foto, modelo ou desenho de terceiros foi usado.
+- Personagens, cenários, criatura, thumbs e capas: desenhados em código para este episódio. Nenhuma foto, banco de imagens ou desenho de terceiros foi usado.
+- As imagens de referência não entraram no vídeo e não estão neste repositório.
 - Logo ECOS DO ALÉM: do próprio canal (usado nas thumbs A e B).
-- Trilha: não há música. O som grave de fundo é a gravação "Soft Tonal Wind_01", da tabela acima.
 
 ## Programas usados (não aparecem no vídeo)
 - Playwright e Chromium (gravação), Python e NumPy (mixagem), FFmpeg (montagem).

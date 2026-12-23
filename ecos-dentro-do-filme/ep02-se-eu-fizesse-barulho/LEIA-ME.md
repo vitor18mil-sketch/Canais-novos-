@@ -16,3 +16,8 @@ python3 episodio/legenda.py                        # arquivo .srt
 node thumbnail/gerar.js                            # capas
 ```
 Para mudar só um plano: `--so 68.2,74` regrava os planos que começam nesses segundos.
+
+## Pistas separadas (só no pacote .zip)
+- `pistas/voz.flac`: narração e grito, já na posição certa do episódio.
+- `pistas/ambiente_e_efeitos.flac`: todo o resto do som. As duas estão 3 dB mais baixas para não estourar, começam em 0:00 e têm 8:52: é só alinhar no editor.
+- `pistas/planos.csv`: início e duração de cada um dos 103 planos do episódio.
