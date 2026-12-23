@@ -31,7 +31,7 @@ const POSE = {
   apontando: { d: [[-0.04, 1.3, [0, 0, 0.02]], [0.0, 0.5, [0, 0.1, 0.2]], [0.08, 0.47, [0, 0.06, 0.12]], [0.18, 0.46, [0, 0, 0.05]]], p: [-0.42, [0.1, 0.42, 0.3]] },
   segurando: { d: [[-0.12, 0.62, [0, 0.12, 0.3]], [-0.03, 0.58, [0, 0.08, 0.2]], [0.07, 0.56, [0, 0.04, 0.12]], [0.18, 0.56, [0, 0, 0.06]]], p: [-0.55, [0.12, 0.4, 0.34]] },
   cobrindo: { d: [[-0.16, 0.82, [0, -0.1, -0.16]], [-0.05, 0.82, [0, -0.08, -0.15]], [0.05, 0.8, [0, -0.07, -0.16]], [0.17, 0.78, [0, -0.07, -0.18]]], p: [-0.7, [0, 0.12, 0.05]] },
-  escrevendo: { d: [[-0.24, 0.98, [0, -0.16, -0.3]], [-0.3, 0.74, [0, -0.16, -0.25]], [-0.12, 0.6, [0, -0.1, -0.1]], [0.06, 0.52, [0, 0, 0]]], p: [-0.56, [0, 0.1, 0.16]] },
+  escrevendo: { d: [[-0.5, 0.78, [0, -0.5, -0.42]], [-0.36, 0.64, [0, -0.55, -0.6]], [-0.2, 0.52, [0, -0.5, -0.7]], [0.0, 0.44, [0, -0.4, -0.6]]], p: [-0.8, [0, 0.3, 0.22]] },
   agarrando: { d: [[-0.16, 0.66, [0, -0.02, -0.03]], [-0.04, 0.68, [0, 0, 0]], [0.07, 0.66, [0, 0, 0]], [0.2, 0.62, [0, 0, 0]]], p: [-0.9, [0, 0.1, 0.1]] },
   punho: { d: [[-0.06, 0.42, [0, 0.05, 0.1]], [0, 0.42, [0, 0.03, 0.05]], [0.06, 0.4, [0, 0, 0.03]], [0.13, 0.4, [0, 0, 0]]], p: [-0.3, [0.2, 0.75, 0.5]] },
 };
@@ -65,10 +65,10 @@ function mao(x, y, s, rot, o = {}) { const t = o.t || 0, tr = o.tremor ?? 0, ps 
       const w = Math.sin(t * 2.3) * 3; for (const [a, b] of [[18, 13], [2, 4]]) { risco([[12, 50], [a + w, 66], [b + w * 2, 84]], '#7a181d', 3.2); for (const f of [-3, 0, 3]) risco([[b + w * 2, 82], [b + w * 2 + f, 93]], '#9a2328', 1.1); } forma(() => curva([[6, 45], [13, 43], [19, 48], [15, 55], [8, 54]], true), '#8e1d23', 2, '#3c0b10'); }
   manga();
   if (o.polFrente) pol();
-  if (o.lapis) { // lápis apoiado na dobra do polegar; as pontas do indicador e do polegar passam por cima
+  if (o.lapis) { // pinça de três dedos: o lápis deita na dobra entre polegar e indicador; o indicador aperta por cima, o polegar por baixo, o médio apoia atrás
     const [lx, ly, la] = LAPIS; g.save(); g.translate(lx, ly); g.rotate(la); forma(() => { g.moveTo(0, 0); g.lineTo(-8, -28); g.lineTo(8, -28); g.closePath(); }, '#d9b98c', 3); forma(() => { g.moveTo(0, 0); g.lineTo(-3, -10); g.lineTo(3, -10); g.closePath(); }, '#26242c', 0); forma(() => g.rect(-8, -214, 16, 186), '#c08a2c', 3.5); g.fillStyle = 'rgba(255,226,150,0.6)'; g.fillRect(-5.5, -212, 4, 182); g.fillStyle = 'rgba(70,40,10,0.45)'; g.fillRect(3, -212, 4, 182); forma(() => g.rect(-8, -230, 16, 17), '#9aa0aa', 3); forma(() => g.roundRect(-8, -247, 16, 19, 5), '#b98a84', 3); g.restore();
-    com(() => { g.beginPath(); g.rect(-200, -300, 300, 128); g.clip(); dedoI(0); }); com(() => { g.beginPath(); g.moveTo(-200, -300); g.lineTo(-40, -300); g.lineTo(-54, -112); g.lineTo(-200, -92); g.clip(); pol(); }); }
+    com(() => { g.beginPath(); g.rect(-220, -300, 158, 400); g.clip(); dedoI(0); pol(); }); }
   g.restore(); }
 
-const LAPIS = [-124, -268, Math.PI - 0.31]; // ponta (x,y) e ângulo, no espaço da mão
+const LAPIS = [-158, -190, Math.PI - 0.83]; // ponta (x,y) e ângulo, no espaço da mão
 function maoEscreve(px, py, s, rot, o) { const c = Math.cos(rot), q = Math.sin(rot), [x, y] = LAPIS; mao(px - (x * c - y * q) * s, py - (x * q + y * c) * s, s, rot, { ...o, pose: 'escrevendo', lapis: true, tremor: 0 }); }

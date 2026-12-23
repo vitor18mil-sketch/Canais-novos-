@@ -1,7 +1,7 @@
 // Teste do gancho: Cena 1 (0–8,5), título, Cena 2 até o fim da fala (9,9–21,2)
 const MEU = PELE, DELA = { b: '#c69370', s: '#84543f', l: '#edc09b', q: '#b5604f', u: '#e6bfa8' };
 const T1 = 14.05, T2 = 17.75; const tosse = t => Math.max(0, ...[12.08, 13.66].map(a => t < a ? 0 : Math.exp(-(t - a) * 7) * Math.min(1, (t - a) * 30)));
-function onde(t) { // ELA na basculante: pernas e mãos passam, param; o corpo se abaixa e a cabeça entra pendurada
+function onde(t) { if (t >= 21.4) return { ...umPasso(t, 22.5, 24.9, 0.41, 0.47), m: 0.6, cab: 1, agacha: 0.1 }; // ELA na basculante: pernas e mãos passam, param; o corpo se abaixa e a cabeça entra pendurada
   if (t < 1.7) return { x: null, m: 1 };
   const k = clamp((t - 1.9) / 2.6, 0, 1), para = k >= 1, kk = para ? 1 : t < 1.9 ? 0 : (Math.floor(k * 4) + suave((k * 4 % 1) * 1.5)) / 4;
   return { x: lerp(-0.25, 0.47, kk), passo: para ? null : kk * 4 * Math.PI, cab: entre(t, 5.6, 7.4), agacha: 0.1 * entre(t, 5, 6), m: 1 - 0.42 * Math.min(1, kk * 1.2) };

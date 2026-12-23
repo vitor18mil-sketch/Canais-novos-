@@ -10,7 +10,7 @@
 node episodio/gravar_tudo.js SAIDA/planos          # episódio, ~30 min
 python3 episodio/som.py SAIDA                      # gera SAIDA/ep.wav
 episodio/montar.sh SAIDA/planos SAIDA/ep.wav SAIDA/episodio.mp4
-node episodio/gravar_tudo.js SAIDA/c1 --curto 1    # curtos: 1, 2 ou 3
+node episodio/gravar_tudo.js SAIDA/c1 --curto 1    # curtos: 1 (gancho), 2 (regras), 3 (água e sino)
 python3 episodio/som_curtos.py SAIDA               # depois do som.py
 python3 episodio/legenda.py                        # arquivo .srt
 node thumbnail/gerar.js                            # capas

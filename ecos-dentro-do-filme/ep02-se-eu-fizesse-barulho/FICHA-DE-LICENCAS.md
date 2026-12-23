@@ -10,7 +10,7 @@
 | cliquecriatura_719925.mp3 | Clicking Alien Creature Sound effect | Mastersoundboy2005 | https://freesound.org/s/719925/ | sim |
 | bafo_467461.mp3 | CreatureGrowlBreath.mp3 | shelbyshark | https://freesound.org/s/467461/ | sim |
 | tosse_395199.mp3 | Child Cough.mp3 | bvaudio | https://freesound.org/s/395199/ | sim |
-| passo_854190.mp3 | Heavy Footsteps | Crunchy Thuds | GammaGool | sim |
+| passo_854190.mp3 | Heavy Footsteps, Crunchy Thuds | GammaGool | https://freesound.org/s/854190/ | sim |
 | lapis_337084.mp3 | writing - pencil - wide 02.wav | Anthousai | https://freesound.org/s/337084/ | sim |
 | noite_364993.mp3 | Country Night Ambiance | forfie | https://freesound.org/s/364993/ | sim |
 | madeira_590153.mp3 | Creaking Wood 2.wav | Greg_Surr | https://freesound.org/s/590153/ | sim |
@@ -75,3 +75,11 @@ Nenhum efeito foi sintetizado por código. Alguns trechos foram filtrados, desac
 
 ## Música
 - Não há música. Só um som grave contínuo (drone) da tabela acima.
+
+## Imagem
+- Personagens, cenários, criatura e capas: desenhados em código para este episódio. Nenhuma imagem, foto, modelo ou desenho de terceiros foi usado.
+- Logo ECOS DO ALÉM: do próprio canal (usado nas thumbs A e B).
+- Trilha: não há música. O som grave de fundo é a gravação "Soft Tonal Wind_01", da tabela acima.
+
+## Programas usados (não aparecem no vídeo)
+- Playwright e Chromium (gravação), Python e NumPy (mixagem), FFmpeg (montagem).

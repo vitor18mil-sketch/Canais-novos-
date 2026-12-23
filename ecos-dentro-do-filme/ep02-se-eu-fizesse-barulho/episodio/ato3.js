@@ -11,6 +11,8 @@ const LINHA3 = [
   [248.6, t => { const u = t - 248.6; atrasSofa(t, u, { som: { ...PS(u, 0.6, 4, 4, 1090, 2500), cab: 0.5 }, aperta: 0.5 }); }],
   [253, t => bolso(t, t - 253)],
   [256.6, t => celular(t, t - 256.6, { apaga: 13.4 })],
+  [262.8, t => { const u = t - 262.8; celular(t, t - 256.6, { apaga: 13.4, z: 1.85 + u * 0.05, x: 20, y: -260 }); }],
+  [267.4, t => { const u = t - 267.4; celular(t, t - 256.6, { apaga: 13.4, z: 1.24 - u * 0.03 }); }],
   [271.2, t => { const u = t - 271.2; quintal(t, { z: 1.0 + u * 0.01, janela: janelaMoldura, frente: false, preto: 1 - entre(u, 0, 0.6), y: -10 }); }],
   [277.2, t => { const u = t - 277.2; quintal(t, { z: 1.9 + u * 0.03, x: -640, y: 40, janela: null }); }],
   [283, t => { const u = t - 283; quintal(t, { z: 1.85 + u * 0.03, x: 640, y: 10, janela: null }); }],

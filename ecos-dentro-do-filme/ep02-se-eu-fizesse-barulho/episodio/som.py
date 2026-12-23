@@ -91,6 +91,8 @@ poe(ler('colher2',0.75,.5,C1),147.4,-12,.15,fo=.3)
 for i in range(13):                                       # gira: bate cada vez mais rápido e baixo
     t=147.75+3.2*(1-(1-i/13)**1.35); poe(ler('colher2',[3.1,7.0,9.2,11.6,14.0,16.3][i%6],.26,C1+',asetrate=44100*%.2f,aresample=48000'%(1.05+.02*(i%4))),t,-17-i*.35,.15+.02*i,fo=.18)
 poe(ler('roupa',.5,.3,'lowpass=f=900'),151.44,-20,.1,fi=.01,fo=.15)
+# passos lentos novos: um só, no instante em que o pé assenta
+for t,p,x,af in [(24.45,-19,-.5,LONGE),(50.0,-17,-.3,LONGE),(56.05,-14,-.1,LONGE),(162.9,-13,0,LONGE),(389.2,-13,-.2,LONGE),(424.9,-14,-.5,LONGE)]: passoEla(t,p,x,1,af)
 for i in range(4): passoEla(156.6+i*.6,-13+i*1.6,-.6+i*.18,i)
 clique(161.2,-5,B,-.05,0)
 for i in range(3): passoEla(172.4+i*.6,-13-i*2.5,.1+i*.2,i)
