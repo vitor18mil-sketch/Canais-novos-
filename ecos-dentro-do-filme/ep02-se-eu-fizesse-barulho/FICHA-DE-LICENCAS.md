@@ -1,0 +1,77 @@
+# Ficha de licenças — Ep.02 "Se eu fizesse barulho, ela morria."
+
+## Sons (todos gravações reais, Freesound, CC0 1.0: uso comercial livre, crédito não obrigatório)
+
+| Arquivo | Som original | Autor | Endereço | Usado no episódio |
+|---|---|---|---|---|
+| respira_554906.mp3 | Male_Breath_Scared_Frozen_Loop_Stereo.wav | Nox_Sound | https://freesound.org/s/554906/ | sim |
+| respiramedo_419095.mp3 | Scared Breath | mmasonghi | https://freesound.org/s/419095/ | sim |
+| clique_669717.mp3 | bat-like monster sonar click.wav | vestibule-door | https://freesound.org/s/669717/ | sim |
+| cliquecriatura_719925.mp3 | Clicking Alien Creature Sound effect | Mastersoundboy2005 | https://freesound.org/s/719925/ | sim |
+| bafo_467461.mp3 | CreatureGrowlBreath.mp3 | shelbyshark | https://freesound.org/s/467461/ | sim |
+| tosse_395199.mp3 | Child Cough.mp3 | bvaudio | https://freesound.org/s/395199/ | sim |
+| passo_854190.mp3 | Heavy Footsteps | Crunchy Thuds | GammaGool | sim |
+| lapis_337084.mp3 | writing - pencil - wide 02.wav | Anthousai | https://freesound.org/s/337084/ | sim |
+| noite_364993.mp3 | Country Night Ambiance | forfie | https://freesound.org/s/364993/ | sim |
+| madeira_590153.mp3 | Creaking Wood 2.wav | Greg_Surr | https://freesound.org/s/590153/ | sim |
+| madeira2_590154.mp3 | Creaking Wood 13.wav | Greg_Surr | https://freesound.org/s/590154/ | sim |
+| agua_188295.mp3 | Small Waterfall at the Mill | willstepp | https://freesound.org/s/188295/ | sim |
+| agua_forte_241017.mp3 | 140618_Teilungswehr_Sub_01.wav | blaukreuz | https://freesound.org/s/241017/ | sim |
+| roda_885975.mp3 | Rhythmic Wooden Waterwheel Turning in Stream | hoshisato | https://freesound.org/s/885975/ | não (reserva) |
+| roda2_535013.mp3 | 200912_01 Woodbridge Tidemill. (edited).WAV | phonoflora | https://freesound.org/s/535013/ | sim |
+| comporta_207993.mp3 | Rusty Metal Creaking | unfa | https://freesound.org/s/207993/ | sim |
+| alavanca_94121.mp3 | Mechanical2.wav | BMacZero | https://freesound.org/s/94121/ | sim |
+| sino_200318.mp3 | Hand Bell.wav | WebbFilmsUK | https://freesound.org/s/200318/ | sim |
+| sino_ding_173932.mp3 | Ding Ding Small Bell | JohnsonBrandEditing | https://freesound.org/s/173932/ | sim |
+| sino_longe_805156.mp3 | Church Bell | mrspivey | https://freesound.org/s/805156/ | sim |
+| sino_longe2_390120.mp3 | Distant Church Bells | XPLOman | https://freesound.org/s/390120/ | sim |
+| colher_419972.mp3 | Dropping a metal spoon | 14G_Panska_Kaminkova_A | https://freesound.org/s/419972/ | não (reserva) |
+| colher2_154659.mp3 | Dropping_Spoon_Linoleum.aif | crcavol | https://freesound.org/s/154659/ | sim |
+| vibra_466787.mp3 | Phone Vibrate | HogantheLogan | https://freesound.org/s/466787/ | sim |
+| grama_478381.mp3 | pine-forest--ww2-soldier--crawl--grass.wav | elonen | https://freesound.org/s/478381/ | sim |
+| folha_532953.mp3 | Dry Leaf.wav | nataliabm09 | https://freesound.org/s/532953/ | não (reserva) |
+| folhas_867127.mp3 | Revolver Hojas Otonales - Shuffling Autumn Leaves | Diim_1 | https://freesound.org/s/867127/ | sim |
+| inspira_65620.mp3 | Inhale_10115a.wav | otherthings | https://freesound.org/s/65620/ | sim |
+| choro_218184.mp3 | Girl Crying | mvVoiceActing | https://freesound.org/s/218184/ | sim |
+| choro2_877224.mp3 | Little Girl Whimpering and Sniffling Inside a Car (Russian) | tonu.muzic | https://freesound.org/s/877224/ | não (reserva) |
+| relogio_237210.mp3 | Clock ticking | Mortifreshman | https://freesound.org/s/237210/ | sim |
+| vidro_379008.mp3 | Crack_glass.wav | 13FPanska_Cerny_Jan | https://freesound.org/s/379008/ | sim |
+| janela_450381.mp3 | wood window shutter very stiff heavy creak on offmic.flac | kyles | https://freesound.org/s/450381/ | não (reserva) |
+| degrau_336389.mp3 | up squeaky stairs.wav | ghaelen | https://freesound.org/s/336389/ | sim |
+| degrau2_553210.mp3 | Wooden Stairs | NachtmahrTV | https://freesound.org/s/553210/ | não (reserva) |
+| tabua_502507.mp3 | Creaking Wood 4 Steps | Rudmer_Rotteveel | https://freesound.org/s/502507/ | não (reserva) |
+| drone_397091.mp3 | Soft Tonal Wind_01 | janbezouska | https://freesound.org/s/397091/ | sim |
+| panico_336530.mp3 | Breathing, panicked | giddster | https://freesound.org/s/336530/ | não (reserva) |
+| mergulho_585744.mp3 | Foley_Natural_Water_Jump_Mono.wav | Nox_Sound | https://freesound.org/s/585744/ | sim |
+| corre_369638.mp3 | 01-30 Footsteps, Wood, Barefoot, Running 2.wav | SpliceSound | https://freesound.org/s/369638/ | não (reserva) |
+| areia_384082.mp3 | Foot_Step_grit_Sand.wav | savataivanov | https://freesound.org/s/384082/ | sim |
+| pagina_860360.mp3 | Page Turn | sokworks | https://freesound.org/s/860360/ | sim |
+| caderno_391350.mp3 | Flipping Pages | VithorMoraes | https://freesound.org/s/391350/ | sim |
+| dia_458113.mp3 | Countryside | brunoboselli | https://freesound.org/s/458113/ | sim |
+| cortina_330639.mp3 | Cloth Flapping On A Clothesline Gently | leonelmail | https://freesound.org/s/330639/ | sim |
+| roupa_320876.mp3 | Clothes Movements Foley | leonelmail | https://freesound.org/s/320876/ | sim |
+| poeira_179341.mp3 | Gravel Impacts and Falls.wav | lolamadeus | https://freesound.org/s/179341/ | sim |
+| menina_218309.mp3 | Girl, female, inhale, exhale, sigh, breathing.wav | SpliceSound | https://freesound.org/s/218309/ | não (reserva) |
+| dormindo_198325.mp3 | sleepingchild.wav | schafferdavid | https://freesound.org/s/198325/ | não (reserva) |
+| caido_608368.mp3 | Body Fall Drop Sit Down on Sofa Bed.WAV | Breezy2000uk | https://freesound.org/s/608368/ | não (reserva) |
+| menina_medo_877224.mp3 | Little Girl Whimpering and Sniffling Inside a Car (Russian) | tonu.muzic | https://freesound.org/s/877224/ | não (reserva) |
+| spray_390174.mp3 | Inhaler  Puff 170427_1464.wav | megashroom | https://freesound.org/s/390174/ | sim |
+
+Nenhum efeito foi sintetizado por código. Alguns trechos foram filtrados, desacelerados ou receberam eco.
+
+## Voz
+- Narração e grito: ElevenLabs, modelo eleven_v3, voz "Diogo", gerada na conta do canal. O uso comercial depende de o plano da conta ser pago.
+- A Lia não tem fala. Respiração, tosse e choro são gravações reais da tabela acima.
+
+## Fonte
+- Inter (Rasmus Andersson), licença SIL Open Font License 1.1. Uso comercial livre.
+- A letra do caderno foi desenhada para o episódio (não é uma fonte).
+- Números do relógio: DejaVu Serif, licença livre Bitstream Vera/DejaVu.
+
+## Imagem
+- Todos os personagens, cenários, thumbs e capas foram desenhados em código para este episódio. Não há foto, banco de imagens nem imagem gerada por IA.
+- O logo é o do próprio canal.
+- As imagens de referência não entraram no vídeo e não estão neste repositório.
+
+## Música
+- Não há música. Só um som grave contínuo (drone) da tabela acima.

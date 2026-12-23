@@ -3,14 +3,15 @@ const passo = (u, d, n = 1) => { const k = Math.floor(u / d), f = u / d - k; ret
 const TQ = [2.0, 3.1, 4.4, 5.5];
 const LINHA2 = [
   [60.8, t => { const u = t - 60.8; escada(t, 0.2 + passo(u, 1.35), { p: lerp(0.42, 0.3, entre(u, 0, 2)), preto: 1 - entre(u, 0, 0.6) }); }],
-  [68.2, t => degrauPe(t, t - 68.2, { fx: 980 })],
-  [73.6, t => paredeQuadros(t, t - 73.6)],
-  [81.4, t => { const u = t - 81.4; escada(t, 5.2 + passo(u, 1.4), { p: 0.24 }); }],
+  [68.2, t => paredeQuadros(t, (t - 68.2) * 1.15)],
+  [74, t => degrauPe(t, t - 74, { fx: 980 })],
+  [79.6, t => { const u = t - 79.6; escada(t, 5.2 + passo(u, 1.4), { p: 0.24 }); }],
   [86.6, t => degrauPe(t, t - 86.6, { fx: 820, v: 3 })],
-  [91.6, t => { const u = t - 91.6; escada(t, 9.2 + passo(Math.min(u, 4.1), 1.35), { p: lerp(0.2, 0.1, entre(u, 1, 4)), abre: entre(u, 4.6, 6.2), preto: entre(u, 6.6, 7) }); }],
+  [91.6, t => { const u = t - 91.6; escada(t, 10.2 + passo(Math.min(u, 4.1), 1.35), { p: lerp(0.2, 0.1, entre(u, 1, 4)), abre: entre(u, 4.6, 6.2), preto: entre(u, 6.6, 7) }); }],
   [98.8, t => { const u = t - 98.8; corredor(t, 0.1 + passo(u, 1.3) * 0.44, { preto: 1 - entre(u, 0, 0.5), u, T: [3.2, 5.6, 7] }); }],
   [107, t => portaClose(t, t - 107)],
   [111.8, t => relogioClose(t, t - 111.8, [0.7, 1.9, 3.1, 4.3, 5.5, 6.7])],
+  [116.2, t => { relogioClose(t, t - 111.8, [0.7, 1.9, 3.1, 4.3, 5.5, 6.7], 1); }],
   [120.4, t => { const u = t - 120.4; corredor(t, 4.9 + u * 0.008, { u, T: [0.3, 1.5], a: Math.sin(u * 0.9) * 0.02 }); }],
   [128, t => { const u = t - 128; corredor(t, 5 + passo(u, 1.2) * 0.5, { u, T: [], quente: 0.6 }); }],
   // cena 6
