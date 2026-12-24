@@ -22,4 +22,4 @@ Para mudar só um plano: `--so 68.2,74` regrava os planos que começam nesses se
 - `pistas/voz.flac`: narração e grito, já na posição certa do episódio.
 - `pistas/trilha.flac`: a trilha de tensão sozinha.
 - `pistas/ambiente_e_efeitos.flac`: ambiente e efeitos. Todas estão 5,4 dB mais baixas para não estourar, começam em 0:00 e têm 8:52: é só alinhar no editor.
-- `pistas/planos.csv`: início e duração de cada um dos 103 planos do episódio.
+- `pistas/planos.csv`: início e duração de cada um dos 110 planos do episódio.
