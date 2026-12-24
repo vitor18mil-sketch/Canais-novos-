@@ -92,7 +92,7 @@ for i in range(13):                                       # gira: bate cada vez 
     t=147.75+3.2*(1-(1-i/13)**1.35); poe(ler('colher2',[3.1,7.0,9.2,11.6,14.0,16.3][i%6],.26,C1+',asetrate=44100*%.2f,aresample=48000'%(1.05+.02*(i%4))),t,-17-i*.35,.15+.02*i,fo=.18)
 poe(ler('roupa',.5,.3,'lowpass=f=900'),151.44,-20,.1,fi=.01,fo=.15)
 # passos lentos novos: um só, no instante em que o pé assenta
-for a,b,p,x in [(22.5,24.9,-19,-.5),(48.4,50.6,-17,-.3),(54.3,56.7,-14,-.1),(161,163.6,-13,0),(387.7,389.9,-13,-.2),(413.6,415.6,-15,-.4),(424,426,-14,-.5),(433.1,434.2,-16,-.5),(435,436.1,-14,-.4)]:   # um passo = dois apoios: o pé que avança e o que junta
+for a,b,p,x in [(22.5,24.9,-19,-.5),(48.4,50.6,-17,-.3),(54.3,56.7,-14,-.1),(161,163.6,-13,0),(387.7,389.9,-13,-.2),(413.6,415.6,-15,-.4),(424,426,-14,-.5),(433.1,434.2,-60,-.5)]:   # um passo = dois apoios: o pé que avança e o que junta
     for q in (.425,.925): passoEla(a+(b-a)*q,p-(q<.5)*2,x,int(q>.5),LONGE)
 poe(ler('roupa',.3,.35),422.8,-20,.05,fi=.01,fo=.15)
 for i in range(4): passoEla(156.6+i*.6,-13+i*1.6,-.6+i*.18,i)
@@ -123,9 +123,12 @@ poe(ler('clique',0,.25),269.98,-26,.05,fo=.1); cama(N,271.2,294,-46,de=8,fi=1.2,
 # ---------- CENA 10 ----------
 cama(N,294,318.4,-41,de=2,fi=.6,fo=.6); cama(N,318.4,346,-50,de=5,fi=.6,fo=.6); cama(N,346,399.6,-42,de=2,fi=.6,fo=.6)
 G=[1.6,8.5,10.0,12.6,20.6,29.0]
-for i in range(6): poe(ler('grama',G[i],.95),294.6+i*1.15,-22,(-1)**i*.3,fi=.15,fo=.3)
+import math
+def mato(a,b):                                              # cada pisada no capim cai junto com o balanço da câmera
+    for n in range(math.ceil(a*2.05),int(b*2.05)+1): t=n/2.05; poe(ler('grama',G[n%6]+.1,.5),t-.06,-17-(n%3),(-1)**n*.3,fi=.03,fo=.2); poe(ler('areia',1.2+(n%8)*.4,.28),t,-23,(-1)**n*.15,fi=.02,fo=.1)
+mato(294.5,301.3); poe(ler('respiramedo',0,7,'lowpass=f=2600'),294.4,-24,0,fi=.5,fo=.4)
 for i,t in enumerate([302.1,304.3,306.5]): poe(ler('folhas',.0+.25*i,.8,'highpass=f=500'),t,-23+[0,1,-2][i],.2,fi=.05,fo=.25)
-for i in range(3): poe(ler('grama',G[i+2],.95),315.2+i*1.15,-22,(-1)**i*.3,fi=.15,fo=.3)
+mato(314.9,318.3); poe(ler('respiramedo',2,3.5,'lowpass=f=2600'),314.8,-23,0,fi=.2,fo=.4)
 tabua(319.6,-26,4,1.1,-.4); tabua(322.6,-28,8,1.1,.5); tabua(326.2,-28,2,.8,.3)
 poe(ler('sino_ding',.72,2.2),331.45,-36,.05,fo=.8); poe(ler('sino_ding',.72,4.0),335.0,-19,.05,fo=2); poe(ler('respira',2.15,.6),335.35,-20,0,fi=.02,fo=.08)
 poe(ler('roupa',1,1.0),337.5,-24,0,fi=.03,fo=.3); poe(ler('respiramedo',2,7,'lowpass=f=900'),338.2,-33,0,fi=.8,fo=1)
@@ -146,11 +149,11 @@ def curva(n,t0,t1,niveis,af='anull',de=0,trecho=20,pan=0):          # cama com v
 curva('agua_forte',399.5,478,[(399.5,-50),(400.4,-27),(402,-22),(411.8,-21.5),(412,-25),(414,-25),(414.4,-21),(420.4,-21),(437.4,-20),(437.5,-60),(439.4,-60),(439.5,-20),(449,-19),(461,-24),(463.6,-26),(471.6,-26),(474,-44),(478,-60)],'highpass=f=60,lowpass=f=9000',de=10,trecho=34)
 curva('roda2',401.5,476,[(401.5,-50),(403,-26),(411.8,-26),(412,-30),(414,-30),(414.4,-26),(420,-26),(437.4,-27),(437.5,-60),(439.4,-60),(439.5,-29),(461,-32),(474,-44),(476,-60)],'highpass=f=80',de=2,trecho=30,pan=.15)
 curva('sino',400.7,470,[(400.7,-26),(402,-24),(408,-21),(411.8,-22),(412,-28),(414,-28),(414.4,-22),(420,-24),(437.4,-25),(437.5,-60),(439.4,-60),(439.5,-28),(449,-31),(461,-36),(470,-50)],'highpass=f=250',de=.0,trecho=4.9,pan=.25)
-x=ler('episodio/vozes/c12_5.mp3',af='highpass=f=110,acompressor=threshold=-24dB:ratio=4:attack=4:release=120:makeup=6,aecho=0.9:0.35:180|340:0.22|0.12'); poe(x,411.95,-1.0,em=voz,fo=.2)
+x=ler('episodio/vozes/c12_br.mp3',af='highpass=f=110,acompressor=threshold=-24dB:ratio=4:attack=4:release=120:makeup=6,aecho=0.9:0.35:180|340:0.22|0.12'); poe(x,411.95,-1.0,em=voz,fo=.2)
 # ---------- CENA 13 ----------
 poe(ler('madeira',0,.9,FORA),420.6,-17,.05,fo=.3)
 for i in range(9): poe(ler('areia',1.2+i*.35,.3),423.1+i*.37,-20+i*.4,.05,fi=.02,fo=.1)
-for i,t in enumerate([427.7,428.7,429.5,430.8]): clique(t,-11,'highpass=f=200,'+SALA,-.2+.2*(i%2),i)
+for t,p in [(426.42,-8),(427.12,-7),(427.82,-6),(428.02,-9),(428.27,-6),(429.4,-5)]: clique(t,p,'highpass=f=150,'+SALA,.1,int(t*7)%6)
 for i in range(15): poe(ler('areia',1.2+(i%8)*.4,.28),432.4+i*.32,-19+i*.25,.05,fi=.02,fo=.1)
 poe(ler('mergulho',0,3.0),437.75,-6,0,fo=.8,fim=440.5); curva('agua_forte',437.7,439.5,[(437.7,-24),(439.5,-24)],'lowpass=f=330',de=4,trecho=10); poe(ler('respira',2.15,.85),439.55,-12,0,fi=.02,fo=.1)
 for i in range(4): passoEla(445.0+i,-13+i,.5-.12*i,i)
@@ -170,9 +173,10 @@ for i,t in enumerate([502.4,503.4,504.3,505.3,506.2]): poe(ler(L,[0.1,2.4,0.4,2.
 poe(ler('sino_longe',6.2,5.2,'lowpass=f=1100,highpass=f=150,aecho=0.8:0.6:220|410|690:0.35|0.25|0.15'),523.2,-25,0,fi=.01,fo=3.5)
 # a voz abre espaço: tudo abaixa um pouco enquanto ele fala
 e=np.abs(voz).max(1); h=int(.05*SR); e=e[:len(e)//h*h].reshape(-1,h).max(1); at=(e>.02).astype('f4'); k=np.ones(9)/9; at=np.convolve(np.minimum(1,np.convolve(at,np.ones(11),'same')),k,'same'); du=np.interp(np.arange(len(mix)),np.arange(len(at))*h,at); mix*=(10**(-3.0*du/20))[:,None].astype('f4')
-cama(N,120.2,134.6,-62,de=9,fi=.05,fo=.3)
-mix[int(509.4*SR):int(511*SR)]=0; mix[int(197.8*SR):int(197.94*SR)]=0; mix[int(20.95*SR):int(21.4*SR)]=0; mix[int(122.9*SR):int(127.0*SR)]=0; mix[int(519.7*SR):int(521.6*SR)]=0
-mix.tofile(OUT+'/ep_mix.f32'); voz.tofile(OUT+'/ep_voz.f32'); (mix+voz).astype('f4').tofile(OUT+'/ep.f32'); print('faltam',sorted(faltam))
+cama(N,120.2,134.6,-54,de=9,fi=.05,fo=.3)
+mix[int(197.8*SR):int(197.94*SR)]*=.05
+exec(open('episodio/trilha.py').read())
+tri.tofile(OUT+'/ep_tri.f32'); mix.tofile(OUT+'/ep_mix.f32'); voz.tofile(OUT+'/ep_voz.f32'); (mix+voz).astype('f4').tofile(OUT+'/ep.f32'); print('faltam',sorted(faltam))
 base=['ffmpeg','-hide_banner','-y','-f','f32le','-ar','48000','-ac','2','-i',OUT+'/ep.f32']; g=0
 for _ in range(3):
     af=f'volume={g:.2f}dB,alimiter=limit=0.8:attack=2:release=60:level=disabled:latency=1'
