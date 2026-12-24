@@ -56,6 +56,38 @@
 | caido_608368.mp3 | Body Fall Drop Sit Down on Sofa Bed.WAV | Breezy2000uk | https://freesound.org/s/608368/ | não (reserva) |
 | menina_medo_877224.mp3 | Little Girl Whimpering and Sniffling Inside a Car (Russian) | tonu.muzic | https://freesound.org/s/877224/ | não (reserva) |
 | spray_390174.mp3 | Inhaler  Puff 170427_1464.wav | megashroom | https://freesound.org/s/390174/ | sim |
+| t_terror_155142.mp3 | terror ambience.mp3 | burning-mir | https://freesound.org/s/155142/ | sim |
+| t_monstro_371194.mp3 | Cinematic Monster Drone in C | EphJayMusic | https://freesound.org/s/371194/ | sim |
+| t_porao_803971.mp3 | Abandoned Basement Ambience with Music | Ixwolf | https://freesound.org/s/803971/ | sim |
+| t_sombrio_467026.mp3 | Ominous and Deep Ambience | Resaural | https://freesound.org/s/467026/ | sim |
+| t_eerie_249985.mp3 | Eerie Dark Drone Soundscape | Werra | https://freesound.org/s/249985/ | sim |
+| t_arco_266414.mp3 | Drone_BowedCybmal.wav | ceich93 | https://freesound.org/s/266414/ | sim |
+| t_arco2_436678.mp3 | BowedCymbal.wav | thecoug | https://freesound.org/s/436678/ | sim |
+| t_graves_47429.mp3 | stringharmonics.wav | stomachache | https://freesound.org/s/47429/ | sim |
+| t_agonia_554209.mp3 | Young Panic.wav | younoise | https://freesound.org/s/554209/ | sim |
+| t_ameaca_579270.mp3 | Angry Drone 5 | nomiqbomi | https://freesound.org/s/579270/ | sim |
+| t_pulsa_256332.mp3 | Horror Pulsating Dissonant Strings | unfa | https://freesound.org/s/256332/ | sim |
+| t_cordas_367308.mp3 | Horror Strings | Sirkoto51 | https://freesound.org/s/367308/ | sim |
+| t_cello_405612.mp3 | Celliliililililili.wav | DeVern | https://freesound.org/s/405612/ | sim |
+| t_crescendo_578577.mp3 | Dark Crescendo 3 | nomiqbomi | https://freesound.org/s/578577/ | sim |
+| t_timpano_578574.mp3 | Timpani Crescendo | nomiqbomi | https://freesound.org/s/578574/ | não |
+| t_tremolo_578580.mp3 | Tremolo Strings 3 | nomiqbomi | https://freesound.org/s/578580/ | sim |
+| t_violinos_378458.mp3 | Violins Suspense 2.wav | Cunningar0807 | https://freesound.org/s/378458/ | sim |
+| t_riser_751209.mp3 | Uneasy Riser 1 | kanaizo | https://freesound.org/s/751209/ | sim |
+| t_rosnariser_850076.mp3 | Growl Riser | FLooFL0 | https://freesound.org/s/850076/ | sim |
+| t_riser2_716484.mp3 | Cinematic atmosphere PS 001 | AudioPapkin | https://freesound.org/s/716484/ | não |
+| coracao_249716.mp3 | SLOW HEARTBEAT | daandraait | https://freesound.org/s/249716/ | sim |
+| t_stinger_441384.mp3 | Stinger 4.wav | AudioPapkin | https://freesound.org/s/441384/ | sim |
+| coracao2_877805.mp3 | Slow Heartbeat - Deep Steady Pulse | gionui | https://freesound.org/s/877805/ | não |
+| respmonstro_567723.mp3 | BORIERO_Nolwen_2020_2021_Monster breathing.wav | iut_Paris8 | https://freesound.org/s/567723/ | sim |
+| rosna_444444.mp3 | Creepy Evil Demon Monster Growl Halloween | Voices_Of_Marz | https://freesound.org/s/444444/ | sim |
+| grito2_433735.mp3 | Shrieker_Screeching_Screaming_Nazgul_Demon_Voice_byTiffanyMarz.wav | Voices_Of_Marz | https://freesound.org/s/433735/ | sim |
+| cavalo_479704.mp3 | R13-32-Horse in Tall Grass.wav | craigsmith | https://freesound.org/s/479704/ | sim |
+| rugido_391552.mp3 | Monster screams.wav | gpag1 | https://freesound.org/s/391552/ | sim |
+| t_choque_460042.mp3 | Piano Shock Impact | DianneLaChauveSouris | https://freesound.org/s/460042/ | sim |
+| t_boom_268084.mp3 | Bass Boom | LordHannes | https://freesound.org/s/268084/ | sim |
+| t_explo_156500.mp3 | Big Far Explosion | unfa | https://freesound.org/s/156500/ | sim |
+| t_aleat_469998.mp3 | aleatoric cello loop.wav | josiahsprankle | https://freesound.org/s/469998/ | sim |
 
 Nenhum efeito foi sintetizado por código. Alguns trechos foram filtrados, desacelerados ou receberam eco.
 

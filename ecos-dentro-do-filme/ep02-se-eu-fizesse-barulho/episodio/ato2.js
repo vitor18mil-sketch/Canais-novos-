@@ -33,6 +33,6 @@ const LINHA2 = [
   [193.4, t => janelaCozClose(t, { bal: 0, cabeca: 1 }, { z: 1.22, y: 40, mesa: false })],
   [193.8, t => { const u = t - 193.8; janelaCozClose(t, { bal: 0, cobre: 1, embaca: entre(u, 0.2, 1.2) * (0.8 + 0.2 * Math.sin(u * 2.4)) }, { z: 1.3 + u * 0.03, y: 30, mesa: false }); }],
   [197.8, null],
-  [201.4, t => { const u = t - 201.4; janelaCozClose(t, { bal: 0, cobre: 1, embaca: 0.9 * (0.75 + 0.25 * Math.sin(u * 2.2)) }, { z: 1.12 - u * 0.01, preto: Math.max(1 - entre(u, 0, 1.2), entre(u, 7, 7.6)), frente() { C.z = 1; C.x = C.y = C.r = 0; const r = Math.sin(t * 5.2) * 12; plano(1, () => camada(() => mao(1300, 1110 + r, 3.0, -1.28, { pose: 'cobrindo', t, tremor: 1.3 }), { blur: 7, sombra: { dx: 0, dy: -20, b: 40, a: 0.5 } })); com(() => { g.globalCompositeOperation = 'multiply'; g.fillStyle = gv(700, 1080, '#ffffff', '#5a6a8c'); g.fillRect(0, 700, W, 380); }); } }); }],
+  [201.4, t => { const u = t - 201.4; janelaCozClose(t, { bal: 0, cobre: 1, embaca: 0.9 * (0.75 + 0.25 * Math.sin(u * 2.2)) }, { z: 1.12 - u * 0.01, preto: Math.max(1 - entre(u, 0, 1.2), entre(u, 7, 7.6)), frente() { C.z = 1; C.x = C.y = C.r = 0; const r = Math.sin(t * 5.2) * 12; plano(1, () => camada(() => mao(1390, 960 + r, 2.3, -1.05, { pose: "aberta", t, tremor: 1.3 }), { blur: 1.2, volume: NOITE, sombra: { dx: 0, dy: -20, b: 40, a: 0.5 } })); com(() => { g.globalCompositeOperation = 'multiply'; g.fillStyle = gv(700, 1080, '#ffffff', '#5a6a8c'); g.fillRect(0, 700, W, 380); }); } }); }],
   [209.2, null],
 ];
