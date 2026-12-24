@@ -113,7 +113,7 @@ function usaBomb(t, u) { const vem = entre(u, 0.2, 1.3), ap = entre(u, 1.78, 1.9
 const andaCasa = (t, u, a, b, x0, x1, o) => { const k = clamp((u - a) / (b - a), 0, 1), X = lerp(x0, x1, k); quintal(t, { casa: 1080, cs: 1.0, moinho: false, celeiro: false, ...o, mostro() { sombraChao(X, 850, 380); camada(() => monstro(X, 846, 0.58, { t, dir: Math.sign(x1 - x0) * (o.vira || 1), modo: k > 0 && k < 1 ? 'anda' : 'para', fase: faseDe(X - x0, 0.58, 'anda'), cab: typeof o.cab === 'function' ? o.cab(u) : o.cab ?? -0.2, giraCab: o.gira ? o.gira(u) : 0, ouve: o.ouve ? o.ouve(u) : 0.5, boca: o.boca ? o.boca(u) : 0 }), { volume: NOITE }); } }); };
 troca(LINHA2, 91.6, 98.8, [[91.6, t => { const u = t - 91.6; escada(t, 10.2 + passo(Math.min(u, 4.1), 1.35), { p: lerp(0.2, 0.1, entre(u, 1, 4)), abre: entre(u, 4.6, 6.6), preto: entre(u, 6.5, 7.15) }); }]]);
 troca(LINHA2, 197.8, 201.4, [[197.8, null], [198.6, t => olhoNoEscuro(t, t - 198.6)]]);
-troca(LINHA2, 209.2, 220, [[209.2, null], [210, t => liaTosse(t, 1.4 + t - 210)]]);
+troca(LINHA2, 209.2, 220, [[209.2, null], [209.7, t => liaTosse(t, 1.4 + t - 210)]]);
 // a sombra dos dedos dela escorre pela mesa, por cima da bombinha
 function olhoNoEscuro(t, u) { const im = () => { palco(); const k = u / 2.8; camada(() => { g.globalAlpha = 0.86; const X = lerp(420, 1080, k), Y = 60; g.save(); g.translate(X, Y); g.rotate(0.35 + Math.sin(t * 0.9) * 0.03); g.scale(1, -1); maoVidro(0, -240, 2.7, 1, t); g.restore(); }, { blur: 16 }); }; mesaBomb(t, 1.2 + u * 0.4); im(); }
 troca(LINHA3, 277.2, 288.2, [[277.2, t => { const u = t - 277.2; quintal(t, { z: 1.75 + u * 0.03, x: -500, y: 40 }); }], [283, t => { const u = t - 283; quintal(t, { z: 1.7 + u * 0.03, x: 560, y: 10 }); }]]);
