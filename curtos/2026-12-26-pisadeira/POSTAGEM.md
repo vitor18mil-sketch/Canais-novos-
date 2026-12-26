@@ -1,17 +1,17 @@
 # Postagem — Curto "Pisadeira" (sábado, 26/12, 19h)
 
-**Arquivo do vídeo:** ECOS-CURTO-PISADEIRA-2026-12-26.mp4
-**Capa:** CAPA-PISADEIRA.png
+**Arquivo do vídeo:** ECOS-CURTO-PISADEIRA-V2-2026-12-26.mp4
+**Capa:** CAPA-PISADEIRA-V2.png
 
-**Título (YouTube):** Não durma de barriga cheia. Ela senta no seu peito 😨 #shorts
+**Título (YouTube):** Não durma de barriga cheia. Ela pisa no seu peito 😨 #shorts
 
 **Descrição (YouTube):**
-Minha avó avisava: barriga cheia, de costas, é convite.
-A Pisadeira é uma lenda brasileira: a velha de unhas compridas que senta no peito de quem dorme de barriga cheia. Esta história é original do ECOS DO ALÉM.
+Minha avó tinha três regras para dormir. Eu quebrei as três.
+A Pisadeira é uma lenda brasileira: a velha de unhas compridas que desce do telhado e pisa no peito de quem dorme de barriga cheia. Esta história é original do ECOS DO ALÉM.
 #pisadeira #folclorebrasileiro #terror #animacao
 
 **Legenda (TikTok):**
-Minha avó avisava: barriga cheia, de costas, é convite 😨 #pisadeira #folclore #terror #lendasbrasileiras #animacao
+Minha avó tinha três regras para dormir. Eu quebrei as três 😨 #pisadeira #folclore #terror #lendasbrasileiras #animacao
 
 **Comentário fixado:**
 Você dorme de barriga cheia? Comenta DORMIR DE LADO ou NÃO JANTAR.
