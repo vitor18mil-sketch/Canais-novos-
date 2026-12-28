@@ -10,3 +10,6 @@ Antes de produzir qualquer episódio, cena ou teste, ou de abrir um canal novo, 
 - Teste de animação de 10 s em `teste/cena01/`.
 
 Repositório público: não enviar nada privado.
+
+## Referências do Vitor (regra permanente, 28/12/2026)
+Todo vídeo ou imagem que ele mandar é analisado, e sempre se guarda alguma coisa de cada um. Cor, letra, câmera e luz: skill `direcao-visual`, no repositório `Edi-o-de-v-deos-` (`.claude/skills/direcao-visual/`). O que ficar guardado vai para `moldes/biblioteca-de-templates.md`, no mesmo repositório.
